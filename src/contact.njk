@@ -35,6 +35,58 @@ hasForm: true
         <p class="field__error" id="email-error" role="alert"></p>
       </div>
 
+      {#- A real <select> with a name, so the POST carries the topic with JS off.
+          The empty first option is what makes `required` bite. contact.js reads
+          ?topic=custom from the URL and picks the option with that data-topic;
+          without it the visitor picks by hand and everything else is the same. -#}
+      {#- The topic select and its dependent fields share one form row, so the
+          collapsed block adds no height and no grid gap of its own. -#}
+      <div class="form__group">
+        <div class="field">
+          <label class="field__label" for="topic">What is this about?</label>
+          <select id="topic" name="topic" required aria-required="true"
+                  aria-describedby="topic-error" data-msg-required="Pick what this is about.">
+            <option value="">Choose one</option>
+            <option value="Product support" data-topic="support">Product support</option>
+            <option value="Pre-sale question" data-topic="presale">Pre-sale question</option>
+            <option value="Custom work" data-topic="custom">Custom work</option>
+          </select>
+          <p class="field__error" id="topic-error" role="alert"></p>
+        </div>
+
+        {#- Shown only once Custom work is picked. contact.js toggles .is-open
+            and the disabled attribute together: a disabled control is left out
+            of the POST, so nothing empty reaches Formspree while these are
+            hidden. With JS off they stay hidden and disabled and the form
+            posts without them. -#}
+        <div class="form__extra" id="topic-extra" inert>
+          <div class="form__extra-inner">
+            <div class="form__extra-fields">
+              <div class="field">
+                <label class="field__label" for="project-type">Project type (optional)</label>
+                <select id="project-type" name="project_type" disabled>
+                  <option value="">Not sure yet</option>
+                  {%- for s in custom.services %}
+                  <option value="{{ s.name }}">{{ s.name }}</option>
+                  {%- endfor %}
+                </select>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="budget">Budget range (optional)</label>
+                <select id="budget" name="budget" disabled>
+                  <option value="">Not sure yet</option>
+                  <option value="Under $250">Under $250</option>
+                  <option value="$250 to $1,000">$250 to $1,000</option>
+                  <option value="$1,000 to $5,000">$1,000 to $5,000</option>
+                  <option value="Over $5,000">Over $5,000</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <div class="field">
         <label class="field__label" for="product">Which product (optional)</label>
         <input type="text" id="product" name="product" list="product-list"

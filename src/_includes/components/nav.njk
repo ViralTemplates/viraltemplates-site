@@ -13,20 +13,15 @@
         </span>
       </a>
 
+      {#- Links come from site.json "nav", in that order. A hash link such as
+          /#reviews never matches page.url, so it is never marked current. -#}
       <ul class="nav__links" id="nav-links">
+        {%- for item in site.nav %}
         <li>
-          <a class="nav__link" href="/templates/"
-             {% if page.url == "/templates/" %}aria-current="page"{% endif %}>Templates</a>
+          <a class="nav__link" href="{{ item.href }}"
+             {% if page.url == item.href %}aria-current="page"{% endif %}>{{ item.label }}</a>
         </li>
-        <li><a class="nav__link" href="/#reviews">Reviews</a></li>
-        <li>
-          <a class="nav__link" href="/contact/"
-             {% if page.url == "/contact/" %}aria-current="page"{% endif %}>Contact</a>
-        </li>
-        <li>
-          <a class="nav__link" href="/terms/"
-             {% if page.url == "/terms/" %}aria-current="page"{% endif %}>Terms</a>
-        </li>
+        {%- endfor %}
         {#- Shown only inside the mobile dropdown; the desktop CTA is in .nav__end. -#}
         <li class="nav__menu-cta">
           <a class="btn btn--primary nav__cta" href="{{ site.discord }}"

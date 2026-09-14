@@ -2650,7 +2650,8 @@ html.js .spark__dot::after {
 }
 
 .field input,
-.field textarea {
+.field textarea,
+.field select {
   width: 100%;
   min-height: 44px;
   padding: var(--s-3) var(--s-4);
@@ -2675,19 +2676,66 @@ html.js .spark__dot::after {
 }
 
 .field input:hover,
-.field textarea:hover {
+.field textarea:hover,
+.field select:hover {
   border-color: var(--border-strong);
 }
 
 .field input:focus,
-.field textarea:focus {
+.field textarea:focus,
+.field select:focus {
   background: var(--surface-raised);
   border-color: rgba(28, 209, 252, 0.38);
 }
 
 .field input[aria-invalid="true"],
-.field textarea[aria-invalid="true"] {
+.field textarea[aria-invalid="true"],
+.field select[aria-invalid="true"] {
   border-color: var(--danger);
+}
+
+/* Native select, native arrow; only the box is themed. color-scheme keeps the
+   dropdown list dark. The longest option must not widen the field at 320px:
+   width is fixed to the column and the text is clipped with an ellipsis. */
+.field select {
+  min-width: 0;
+  max-width: 100%;
+  padding-right: var(--s-8);
+  background-color: var(--surface);
+  color-scheme: dark;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The optional fields behind "Custom work". They share a form row with the
+   topic select (.form__group), so the collapsed block is 0px tall and adds no
+   grid gap; the 20px form gap is carried as padding-top on the fields wrapper
+   and collapses with them. contact.js toggles .is-open; the row opens
+   0fr -> 1fr on the site's easing, the same move as the FAQ. The inner's
+   padding and negative margin give the focus ring room inside the clip. */
+.form__extra {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--t-fade) var(--ez);
+}
+
+.form__extra.is-open {
+  grid-template-rows: 1fr;
+}
+
+.form__extra-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: var(--s-1);
+  margin: calc(-1 * var(--s-1));
+}
+
+.form__extra-fields {
+  display: grid;
+  gap: var(--s-5);
+  padding-top: var(--s-5);
 }
 
 .field__error {
@@ -3160,4 +3208,240 @@ html.js .reveal.is-in {
 
 @media (prefers-reduced-motion: reduce) {
 
+}
+
+/* --------------------------------------------------------------------------
+   28. Custom work — /custom/ and the product-page band
+   Services are a bordered grid, not cards: 1px --border dividers, no fill,
+   no radius. Each cell is name, blurb and deliverables: work is quoted per
+   job, so there is no price line. The only figures on the page are the years
+   and the reply time, both rendered from src/_data/custom.json.
+   -------------------------------------------------------------------------- */
+
+/* The one credibility line under the page head. */
+.cw-cred {
+  margin-top: var(--s-8);
+  margin-inline: auto;
+  max-width: 52ch;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: var(--fs-meta);
+  font-weight: 500;
+  text-wrap: pretty;
+}
+
+.cw-cred .num {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* --- Services: two columns divided by hairlines --- */
+
+.svc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--border);
+}
+
+.svc {
+  min-width: 0;
+  padding: var(--s-8) var(--s-8) var(--s-8) 0;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: none;
+}
+
+.svc:nth-child(even) {
+  padding-left: var(--s-8);
+  padding-right: 0;
+  border-left: 1px solid var(--border);
+}
+
+/* An odd last cell spans the row rather than leaving a hole, as the feature
+   groups do. */
+.svc:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  padding-right: 0;
+}
+
+.svc__name {
+  font-size: var(--fs-sect);
+  font-weight: 650;
+  letter-spacing: -0.3px;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.svc__blurb {
+  margin-top: var(--s-3);
+  max-width: 60ch;
+  color: var(--text-muted);
+  font-size: var(--fs-meta);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.svc__list {
+  margin-top: var(--s-5);
+  max-width: 60ch;
+}
+
+.svc__list li {
+  position: relative;
+  padding-left: var(--s-5);
+  color: var(--text-muted);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.svc__list li + li {
+  margin-top: var(--s-2);
+}
+
+.svc__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--brand-blue), var(--brand-cyan));
+}
+
+@media (max-width: 760px) {
+  .svc-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .svc,
+  .svc:nth-child(even) {
+    padding: var(--s-6) 0;
+    border-left: 0;
+  }
+}
+
+/* --- Process: four numbered steps in a row --- */
+
+.process {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--s-8);
+}
+
+.process__step {
+  min-width: 0;
+}
+
+/* 32px tabular numerals, cyan on --base (10.82:1). */
+.process__num {
+  display: block;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.5px;
+  color: var(--brand-cyan);
+}
+
+/* Outfit 600 at 14px, sentence case. */
+.process__label {
+  margin-top: var(--s-4);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+}
+
+.process__body {
+  margin-top: var(--s-2);
+  color: var(--text-muted);
+  font-size: var(--fs-meta);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+@media (max-width: 760px) {
+  .process {
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
+  }
+}
+
+/* --- What we don't take on: a plain muted list, no warning treatment --- */
+
+.cw-not {
+  max-width: var(--prose);
+  margin-inline: auto;
+  padding-top: var(--s-8);
+  border-top: 1px solid var(--border);
+}
+
+.cw-not__list {
+  margin-top: var(--s-4);
+  padding-left: 1.2em;
+  list-style: disc;
+  color: var(--text-muted);
+}
+
+.cw-not__list li {
+  text-wrap: pretty;
+}
+
+.cw-not__list li + li {
+  margin-top: var(--s-2);
+}
+
+.cw-not__list li::marker {
+  color: var(--text-muted);
+}
+
+/* --- Home-page pointer to /custom/ --- */
+
+/* The one text link under the templates grid on the home page. */
+.home-custom-link {
+  margin-top: var(--s-8);
+  text-align: center;
+}
+
+/* --- Product-page band --- */
+
+/* Full well width under the two-column grid: --panel over an opaque surface,
+   --r-lg, 1px --border, the inset top highlight, 48px padding on every side.
+   At 320px that leaves 176px of text width, so the line wraps freely and the
+   link sits on its own row below it rather than beside it. */
+.custom-band {
+  margin-top: var(--s-16);
+  min-width: 0;
+  padding: var(--s-12);
+  background-color: var(--surface);
+  background-image: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--highlight);
+}
+
+.custom-band__title {
+  font-size: var(--fs-sect);
+  font-weight: 650;
+  letter-spacing: -0.3px;
+  line-height: 1.35;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.custom-band__line {
+  margin-top: var(--s-3);
+  max-width: 64ch;
+  color: var(--text-muted);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+.custom-band__link {
+  margin-top: var(--s-4);
+  flex-wrap: wrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }

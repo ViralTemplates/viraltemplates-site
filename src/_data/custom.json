@@ -1,0 +1,98 @@
+{
+  "experienceYears": 5,
+  "responseTime": "within 24 hours",
+  "services": [
+    {
+      "slug": "ui-frames",
+      "name": "Single UI frames and systems",
+      "blurb": "One screen, built and scripted to drop into the game you already have: a shop, a codes panel, a daily reward grid, a settings menu.",
+      "deliverables": [
+        "The frame built in Studio, matched to your reference or to one of our packs",
+        "Client and server scripts wired to the frame",
+        "A short setup note covering where it lives and what to rename"
+      ]
+    },
+    {
+      "slug": "ui-suites",
+      "name": "Full UI suites",
+      "blurb": "Every screen a game needs in one consistent style: HUD, main menu, shop, rewards, settings and the notifications between them.",
+      "deliverables": [
+        "A style reference agreed before any frame is built",
+        "Each frame scripted and animated the way our packs are",
+        "Data saving through one profile, the way the packs do it"
+      ]
+    },
+    {
+      "slug": "customisation",
+      "name": "Template customisation and reskins",
+      "blurb": "Take a template or pack from the store and make it yours: new palette, new assets, new frames that match, changed systems.",
+      "deliverables": [
+        "Your product's frames recoloured and re-iconed to your game's palette",
+        "New frames built on the pack's existing system so nothing looks bolted on",
+        "Any changes to the shipped scripts, commented in place"
+      ]
+    },
+    {
+      "slug": "scripting",
+      "name": "Scripting and systems work",
+      "blurb": "Server-authoritative Luau for a specific system: data, monetisation, progression, admin tools, or repairing code someone else left behind.",
+      "deliverables": [
+        "Modules with the server and client split kept clean",
+        "Comments in the code wherever a decision was not obvious",
+        "A walkthrough of the API so your own scripts can call it"
+      ]
+    },
+    {
+      "slug": "game-builds",
+      "name": "Full game builds",
+      "blurb": "A complete place from a written concept: map, systems, UI and monetisation, handed over as a place file you publish from your own account.",
+      "deliverables": [
+        "A scoped feature list signed off before the build starts",
+        "Map, scripts and UI built together, not stitched from parts",
+        "The finished place file, plus a walkthrough of where everything lives"
+      ]
+    }
+  ],
+  "process": [
+    {
+      "step": "Brief",
+      "body": "Send what you are making, what already exists and what you need built. A link to the place and a few screenshots help more than a long description."
+    },
+    {
+      "step": "Scope and quote",
+      "body": "We reply {responseTime} with any questions, then a written scope and a price for exactly that scope."
+    },
+    {
+      "step": "Build",
+      "body": "Work happens in a copy of your place or in a fresh one. You see systems as they land, and anything outside the scope is quoted before it is built."
+    },
+    {
+      "step": "Handover",
+      "body": "You get the place file or model, a walkthrough of where everything lives, and the same bug-fix support the store products get."
+    }
+  ],
+  "notTakingOn": [
+    "Anything that breaks the Roblox Terms of Use or Community Standards, including exploits and cheats",
+    "Edits to paid assets you bought from another creator",
+    "Revenue-share, exposure or otherwise unpaid work",
+    "Ongoing moderation, community management or running your Discord"
+  ],
+  "faq": [
+    {
+      "q": "What should the brief include?",
+      "a": "The game or the idea, what already exists in Studio, the screens or systems you need, and any reference you like the look of. Screenshots and a link to the place tell us more than a long description."
+    },
+    {
+      "q": "Can you build on a template I bought from the store?",
+      "a": "Yes. Reskins, new frames that match the pack and changes to the shipped systems are all in scope, and we know the code because we wrote it."
+    },
+    {
+      "q": "How is the price worked out?",
+      "a": "From the scope. There is no price list: each job is quoted on its own once we have read the brief, and the quote covers the written scope we agree before the build starts. Anything added later is quoted separately before it is built."
+    },
+    {
+      "q": "Who does the work, and can I see examples?",
+      "a": "The people who build the templates and packs on this store, so those products are the portfolio. Ask in the Discord if you want to see something specific."
+    }
+  ]
+}

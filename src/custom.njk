@@ -1,0 +1,122 @@
+---
+layout: layouts/base.njk
+permalink: /custom/
+title: "Custom Roblox Development for Hire · Viral Templates"
+description: "Commission custom Roblox development: UI frames and suites, template reskins, Luau scripting and full game builds, quoted per project, replies within 24 hours."
+hasFaq: true
+customPage: true
+---
+
+{#- The only figures on this page are custom.experienceYears and
+    custom.responseTime, both read from src/_data/custom.json. Work is quoted
+    per job, so no price, range or starting figure is rendered anywhere here,
+    and check-content fails the build if a currency figure ever appears.
+    No Payhip: nothing on this page is bought, and check-build fails the
+    build if payhip.js ever loads here. -#}
+<section class="section section--tall" style="padding-bottom: var(--s-12)">
+  <div class="well">
+    <div class="page-head">
+      <h1 class="display">Custom Roblox development</h1>
+      <p class="hero__sub">
+        UI, systems and full builds for your Roblox game, scoped in writing and priced per project.
+      </p>
+    </div>
+
+    <div class="btn-row" style="margin-top: var(--s-10); justify-content: center">
+      <a class="btn btn--primary btn--lg" href="/contact/?topic=custom">
+        Send a brief
+        <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 8h11M9 4l4 4-4 4"/>
+        </svg>
+      </a>
+      <a class="btn btn--ghost btn--lg" href="{{ site.discord }}" rel="noopener" target="_blank">
+        Ask in the Discord
+      </a>
+    </div>
+
+    {#- The one place the years claim appears on the site. check-content fails
+        the build if this figure is rendered on any other page. -#}
+    <p class="cw-cred">
+      <span class="num">{{ custom.experienceYears }}</span> years building on Roblox, by the same people who make every template and pack on this store.
+    </p>
+  </div>
+</section>
+
+<hr class="hairline">
+
+<section class="section" aria-labelledby="services-title">
+  <div class="well">
+    <div class="section-head">
+      <h2 class="h2" id="services-title">What we take on</h2>
+      <p class="sub">Every job is quoted individually after the brief, against a written scope agreed before anything is built.</p>
+    </div>
+
+    <div class="svc-grid">
+      {%- for service in custom.services %}
+      <div class="svc" id="service-{{ service.slug }}">
+        <h3 class="svc__name">{{ service.name }}</h3>
+        <p class="svc__blurb">{{ service.blurb }}</p>
+        <ul class="svc__list">
+          {%- for item in service.deliverables %}
+          <li>{{ item }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section--flush-top" aria-labelledby="process-title">
+  <div class="well">
+    <div class="section-head">
+      <h2 class="h2" id="process-title">How a commission runs</h2>
+    </div>
+
+    <ol class="process">
+      {%- for stage in custom.process %}
+      <li class="process__step">
+        <span class="process__num num" aria-hidden="true">{{ loop.index }}</span>
+        <h3 class="process__label"><span class="visually-hidden">Step {{ loop.index }}: </span>{{ stage.step }}</h3>
+        <p class="process__body">{{ stage.body | replace("{responseTime}", custom.responseTime) }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="section section--flush-top" aria-labelledby="not-title">
+  <div class="well">
+    <div class="cw-not">
+      <h2 class="h3" id="not-title">What we don't take on</h2>
+      <ul class="cw-not__list">
+        {%- for line in custom.notTakingOn %}
+        <li>{{ line }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section section--flush-top" aria-labelledby="custom-faq">
+  <div class="well">
+    <div class="section-head">
+      <h2 class="h2" id="custom-faq">Questions before you commission</h2>
+    </div>
+    {% set items = custom.faq %}
+    {% include "components/faq.njk" %}
+
+    <div class="shipcta">
+      <h2 class="h2">Have a project in mind?</h2>
+      <p>Send the brief through the contact form and pick Custom work, or drop it in the Discord.</p>
+      <a class="btn btn--primary btn--lg" href="/contact/?topic=custom">
+        Send a brief
+        <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 8h11M9 4l4 4-4 4"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>

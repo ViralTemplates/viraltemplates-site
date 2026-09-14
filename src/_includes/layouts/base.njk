@@ -1,6 +1,6 @@
 {%- set canonical = site.url + page.url -%}
 {%- set ogImage = site.url + "/assets/img/og-default.jpg" -%}
-{%- set faqList = faq if faq else (product.faq if product else none) -%}
+{%- set faqList = faq if faq else (product.faq if product else (custom.faq if customPage else none)) -%}
 {%- set productRating = (reviews | ratingFor(product.slug)) if product else none -%}
 <!doctype html>
 <html lang="en">
@@ -70,6 +70,7 @@ main,.site-footer{position:relative;z-index:2}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": site.url + "/#organization",
   "name": site.siteName,
   "url": site.url,
   "logo": site.url + "/assets/img/vt-logo.png",
@@ -121,6 +122,31 @@ main,.site-footer{position:relative;z-index:2}
     { "@type": "ListItem", "position": 2, "name": "Templates", "item": site.url + "/templates/" },
     { "@type": "ListItem", "position": 3, "name": product.name, "item": canonical }
   ]
+} | jsonld | safe }}</script>
+{%- endif %}
+
+{%- if customPage %}
+{#- The custom-work Service. Its provider points at the sitewide Organization
+    above by @id rather than repeating it. The five services are listed by name
+    and blurb only: work is quoted per job, so no price is emitted as structured data. -#}
+{%- set customOffers = [] %}
+{%- for s in custom.services %}
+{%- set _ = customOffers.push({ "@type": "Offer", "itemOffered": { "@type": "Service", "name": s.name, "description": s.blurb } }) %}
+{%- endfor %}
+<script type="application/ld+json">{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": canonical + "#service",
+  "name": "Custom Roblox development",
+  "serviceType": "Roblox game development",
+  "url": canonical,
+  "description": description,
+  "provider": { "@type": "Organization", "@id": site.url + "/#organization", "name": site.siteName, "url": site.url },
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Custom work",
+    "itemListElement": customOffers
+  }
 } | jsonld | safe }}</script>
 {%- endif %}
 

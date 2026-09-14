@@ -1,0 +1,17 @@
+{#- Custom-work strip on the product page. Mounted after the includes grid and
+    the feature groups and before the product's reviews: never above the buy
+    button and never inside the price block, and check-content asserts that
+    order in the built HTML. The line is the product's own customLine from
+    products.json; check-content fails the build if two products share one.
+    No years claim here: that figure lives on /custom/ only. Expects `product`. -#}
+<section class="custom-band" aria-labelledby="custom-band-title">
+  <h2 class="custom-band__title" id="custom-band-title">Need this changed for your game?</h2>
+  <p class="custom-band__line">{{ product.customLine }}</p>
+  <a class="link-arrow custom-band__link" href="/custom/">
+    See what we build to order
+    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M2 8h11M9 4l4 4-4 4"/>
+    </svg>
+  </a>
+</section>

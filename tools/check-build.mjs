@@ -94,6 +94,13 @@ for (const file of pages.sort()) {
     bad(`payhip.js present=${hasPayhip}, product page=${isProduct}`);
   }
 
+  // /custom/ sells nothing and never loads Payhip. The rule above already
+  // covers it as a non-product page; this names the page so the failure reads
+  // as the intent it breaks, and catches any other reference to the script.
+  if (url === "/custom/index.html" && /payhip\.js/i.test(html)) {
+    bad("payhip.js referenced on /custom/");
+  }
+
   if (html.includes('href="#"')) bad('href="#" found');
 
   // Every Payhip buy button keeps its overlay wiring and links to

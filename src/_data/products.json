@@ -124,7 +124,8 @@
         "q": "What happens after I purchase?",
         "a": "You get instant access to download the pack. Open it in Roblox Studio, customise to taste, and you can have it in your game in minutes."
       }
-    ]
+    ],
+    "customLine": "Need the Cartoon pack in your colours, or a screen it does not ship with? We restyle the outlines and panels and add frames that follow the pack's system."
   },
   {
     "slug": "essential-stud-ui",
@@ -251,7 +252,8 @@
         "q": "What happens after I purchase?",
         "a": "You get instant access to download the pack. Open it in Roblox Studio, customise to taste, and you can have it in your game in minutes."
       }
-    ]
+    ],
+    "customLine": "We reskin the Stud pack to your game's own palette and build extra frames on the same scripted system, so new screens match the ones in the box."
   },
   {
     "slug": "jump-for-template",
@@ -323,6 +325,7 @@
         "q": "What happens after I purchase?",
         "a": "You get instant access to download the template. Open it in Roblox Studio, customise to taste, and you can have it live in minutes."
       }
-    ]
+    ],
+    "customLine": "We can rework the Jump For map, change how rounds and rewards play out, and add gamepasses or developer products on top of the template you already own."
   }
 ]

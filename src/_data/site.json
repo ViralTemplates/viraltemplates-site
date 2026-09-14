@@ -8,6 +8,13 @@
   "formspree": "https://formspree.io/f/xvzydeng",
   "customerCount": 400,
   "tagline": "Developing made Easy.",
+  "nav": [
+    { "label": "Templates", "href": "/templates/" },
+    { "label": "Custom Work", "href": "/custom/" },
+    { "label": "Reviews", "href": "/#reviews" },
+    { "label": "Contact", "href": "/contact/" },
+    { "label": "Terms", "href": "/terms/" }
+  ],
   "bundle": {
     "name": "Ultimate UI Pack Bundle",
     "price": "$29.99",

@@ -324,6 +324,122 @@ if (!bundle) {
   if (!ld) ok("no JSON-LD block names the bundle");
 }
 
+// --- custom work -----------------------------------------------------------
+
+// Custom work is quoted per job, so /custom/ renders no price, range or
+// starting figure of any kind. Matched over the page's visible text (tags
+// dropped, review blockquotes removed, the same way the years gate reads it):
+// a currency symbol followed by digits, or a digit group followed by a
+// currency word. This rule reads /custom/ only. Product pages, the home page
+// and the bundle strip carry real product prices and are not touched by it,
+// and the budget select on /contact/ is the visitor stating their own range.
+//
+// Drops verbatim review bodies before a text match. Shared with the years
+// gate below.
+const withoutReviews = (html) => {
+  const OPEN = '<blockquote class="review__text">';
+  const CLOSE = "</blockquote>";
+  return html
+    .split(OPEN)
+    .map((part, i) => (i === 0 ? part : part.slice(part.indexOf(CLOSE) + CLOSE.length)))
+    .join("");
+};
+console.log("\nCUSTOM WORK");
+const custom = JSON.parse(fs.readFileSync("src/_data/custom.json", "utf8"));
+const customPage = findPage("custom/index.html");
+if (!customPage) bad("expected page missing from build: custom/index.html");
+expect((custom.services || []).length, 1, "services in custom.json");
+const CURRENCY_SYMBOL_RE = /(?:[$£€¥]|R\$|US\$|NZ\$|A\$|C\$)\s?\d[\d,]*(?:\.\d+)?\s?[kKmM]?\b/g;
+const CURRENCY_WORD_RE = /\b\d[\d,]*(?:\.\d+)?\s?[kKmM]?\s?(?:USD|GBP|EUR|NZD|AUD|CAD|dollars?|pounds?|euros?|bucks|robux)\b/gi;
+if (customPage) {
+  const text = withoutReviews(customPage.html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  const found = [...text.matchAll(CURRENCY_SYMBOL_RE), ...text.matchAll(CURRENCY_WORD_RE)].map((m) => m[0].trim());
+  if (found.length) bad(`/custom/ renders a currency figure: ${found.map((f) => JSON.stringify(f)).join(", ")} — work is quoted per job, no price may appear on this page`);
+  else ok("/custom/ renders no currency figure: no symbol-and-digits, no digits-and-currency-word");
+  for (const s of custom.services || []) {
+    if ("priceFrom" in s) bad(`custom.json ${s.slug} still carries a priceFrom key: work is quoted per job`);
+  }
+}
+
+// Three products, three different lines. Compared with case and whitespace
+// folded, so a paste with one capital changed still fails.
+const fold = (s) => String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+if (expect(products.length, 2, "products with a customLine to compare")) {
+  const seen = new Map();
+  let lineProblems = 0;
+  for (const p of products) {
+    const key = fold(p.customLine);
+    if (!key) { bad(`${p.slug} has no customLine`); lineProblems++; continue; }
+    if (key.length < 40) { bad(`${p.slug} customLine is a label, not a line: "${p.customLine}"`); lineProblems++; }
+    if (seen.has(key)) { bad(`customLine shared by ${seen.get(key)} and ${p.slug}: "${p.customLine.slice(0, 48)}…"`); lineProblems++; }
+    seen.set(key, p.slug);
+  }
+  if (!lineProblems) ok(`${products.length} products, ${seen.size} distinct customLines`);
+}
+
+// The band renders exactly once per product page with that product's own
+// line, and in source order it sits after the buy panel and the feature and
+// includes groups and before the reviews and FAQ. It renders on no other page.
+let bandsSeen = 0;
+for (const page of pages) {
+  const slug = page.name.split(/[\\/]/)[0];
+  const owner = page.name.endsWith("index.html") ? products.find((p) => p.slug === slug) : null;
+  const bands = page.html.split('<section class="custom-band"').length - 1;
+  bandsSeen += bands;
+  if (!owner) { if (bands) bad(`custom band rendered on /${slug}/`); continue; }
+  if (bands !== 1) { bad(`${slug}: ${bands} custom bands, expected 1`); continue; }
+  const at = page.html.indexOf('<section class="custom-band"');
+  const buy = page.html.indexOf('class="buypanel__cta"');
+  const features = page.html.indexOf("Everything you need to ship.");
+  const reviewsAt = page.html.indexOf("Reviews from people who bought this");
+  const faqAt = page.html.indexOf('<div class="faq"');
+  let placed = true;
+  if (buy === -1 || at < buy) { bad(`${slug}: custom band sits above the buy button`); placed = false; }
+  if (features === -1 || at < features) { bad(`${slug}: custom band sits above the feature groups`); placed = false; }
+  if (reviewsAt !== -1 && at > reviewsAt) { bad(`${slug}: custom band sits below the reviews`); placed = false; }
+  if (faqAt !== -1 && at > faqAt) { bad(`${slug}: custom band sits below the FAQ`); placed = false; }
+  if (!page.html.includes(esc(owner.customLine))) { bad(`${slug}: customLine from products.json not rendered in the band`); placed = false; }
+  if (placed) ok(`${slug}: custom band after the buy panel and features, before the reviews, with its own line`);
+}
+expect(bandsSeen, products.length, "custom bands across product pages");
+
+// The years figure renders once, on /custom/, and nowhere else. Matched as
+// the number with an optional "+" before "year"/"years", outside verbatim
+// review bodies, on every built page.
+//
+// One standing exception. The home page's "Built for success" card carries
+// the owner's own sentence with "5+ years" in it, pinned byte-for-byte by
+// check-owner-copy.mjs, so it cannot be changed from here. That exact
+// sentence, and nothing else, is removed from the home page before matching:
+// a second mention on the home page, or any mention on any other page, fails.
+// Any other "N years" figure on any page must equal custom.experienceYears.
+const years = Number(custom.experienceYears);
+if (!Number.isInteger(years) || years < 1) bad("custom.json experienceYears is not a positive integer: " + custom.experienceYears);
+const YEARS_RE = new RegExp("(?<![\\d.])" + years + "\\+?\\s*(?:years?|yrs?)\\b", "gi");
+const ANY_YEARS_RE = /(?<![\d.])(\d+)\+?\s*(?:years?|yrs?)\b/gi;
+const HOME_OWNER_SENTENCE = "With 5+ years of Roblox development experience, we know what current trends look like and what makes games reach the front page.";
+const claimPages = [];
+let yearsMismatch = 0;
+for (const page of pages) {
+  // Tags are dropped before matching, so "<span class="num">5</span> years"
+  // reads as the "5 years" a visitor sees.
+  let text = withoutReviews(page.html).replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+  if (page.name === "index.html") text = text.split(HOME_OWNER_SENTENCE).join("");
+  const hits = text.match(YEARS_RE) || [];
+  if (hits.length) claimPages.push({ url: "/" + page.name.split("\\").join("/").replace(/index\.html$/, ""), hits: hits.length });
+  for (const m of text.matchAll(ANY_YEARS_RE)) {
+    if (Number(m[1]) !== years) { bad(`${page.name}: a years figure (${m[0]}) that is not custom.experienceYears (${years})`); yearsMismatch++; }
+  }
+}
+if (!yearsMismatch) ok(`no years figure anywhere disagrees with custom.experienceYears (${years})`);
+if (claimPages.length === 1 && claimPages[0].url === "/custom/" && claimPages[0].hits === 1) {
+  ok(`experienceYears (${years} years) rendered once, on /custom/ only`);
+} else if (!claimPages.length) {
+  bad(`experienceYears claim (${years} years) is not rendered on /custom/`);
+} else {
+  bad(`experienceYears claim (${years} years) appears on ${claimPages.length} page(s): ${claimPages.map((c) => c.url + " x" + c.hits).join(", ")} — /custom/, once, is the only allowed place`);
+}
+
 // --- copy ------------------------------------------------------------------
 
 console.log("\nBANNED PHRASES AND PLACEHOLDER COPY");

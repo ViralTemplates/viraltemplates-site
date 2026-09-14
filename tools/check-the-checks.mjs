@@ -140,6 +140,53 @@ const CASES = [
     apply: (s) => s.replace('width="{{ bundle.imageWidth }}"', 'width="192"'),
     expect: /bundle image declares 192x96, expected the 96x96 frame/,
   },
+  {
+    // A price typed into a service blurb. Product pages, the home page and the
+    // bundle strip keep their real prices throughout this run, so this also
+    // proves the rule reads /custom/ only: verify fails on this one figure.
+    name: "a currency figure rendered on /custom/ is caught",
+    file: "src/_data/custom.json",
+    apply: (s) => s.replace('"blurb": "One screen, built and scripted', '"blurb": "From $25. One screen, built and scripted'),
+    expect: /\/custom\/ renders a currency figure: "\$25"/,
+  },
+  {
+    name: "a digit group before a currency word on /custom/ is caught",
+    file: "src/_data/custom.json",
+    apply: (s) => s.replace('"blurb": "Every screen a game needs', '"blurb": "Usually 200 USD and up. Every screen a game needs'),
+    expect: /\/custom\/ renders a currency figure: "200 USD"/,
+  },
+  {
+    name: "two products sharing a customLine is caught",
+    file: "src/_data/products.json",
+    apply: (s) => {
+      const list = JSON.parse(s);
+      const stud = list.find((p) => p.slug === "essential-stud-ui");
+      const cartoon = list.find((p) => p.slug === "essential-cartoon-ui");
+      cartoon.customLine = stud.customLine;
+      return JSON.stringify(list, null, 2);
+    },
+    expect: /customLine shared by essential-(cartoon|stud)-ui and essential-(cartoon|stud)-ui/,
+  },
+  {
+    // The band renders on all three product pages, so one repeat there puts
+    // the claim on four pages.
+    name: "the years claim repeated on a product page is caught",
+    file: "src/_includes/components/custom-band.njk",
+    apply: (s) => s.replace(
+      "{{ product.customLine }}",
+      "{{ product.customLine }} Backed by {{ custom.experienceYears }} years of Roblox development."
+    ),
+    expect: /experienceYears claim \(\d+ years\) appears on 4 page\(s\)/,
+  },
+  {
+    name: "payhip.js loading on /custom/ is caught",
+    file: "src/_includes/layouts/base.njk",
+    apply: (s) => s.replace(
+      '{%- if product %}\n<script src="{{ "/assets/js/gallery.js" | asset }}" defer></script>',
+      '{%- if product or customPage %}\n<script src="{{ "/assets/js/gallery.js" | asset }}" defer></script>'
+    ),
+    expect: /payhip\.js referenced on \/custom\//,
+  },
 ];
 
 let passed = 0;
