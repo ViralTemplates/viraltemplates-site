@@ -27,8 +27,8 @@
     <p class="pcard__desc" title="{{ product.tagline }}">{{ product.tagline }}</p>
 
     <p class="pcard__price">
+      <span class="whypay">Why pay <s>${{ product.priceWas | money }}</s>?</span>
       <b>${{ product.priceNow | money }}</b>
-      <s>${{ product.priceWas | money }}</s>
     </p>
 
     {#- One shared wording for the licence cap, sourced from products.json. -#}

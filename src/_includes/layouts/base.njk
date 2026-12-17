@@ -85,7 +85,7 @@ main,.site-footer{position:relative;z-index:2}
   "@type": "Product",
   "name": product.name,
   "description": product.tagline,
-  "sku": product.payhipId,
+  "sku": product.payhipId or product.slug,
   "brand": { "@type": "Brand", "name": site.siteName },
   "image": [site.url + "/assets/img/" + product.images[0].src + ".jpg"],
   "offers": {
@@ -188,8 +188,11 @@ main,.site-footer{position:relative;z-index:2}
 <script src="{{ "/assets/js/gallery.js" | asset }}" defer></script>
 <script src="{{ "/assets/js/buybar.js" | asset }}" defer></script>
 {#- Payhip's overlay checkout is only ever needed here. It is not loaded on the
-    home or templates pages, where nothing on the page uses it. -#}
+    home or templates pages, where nothing on the page uses it, nor on a
+    product that is not released yet, which has no buy button to upgrade. -#}
+{%- if product.status == "live" %}
 <script src="https://payhip.com/payhip.js" defer></script>
+{%- endif %}
 {%- endif %}
 {%- if hasForm %}
 <script src="{{ "/assets/js/contact.js" | asset }}" defer></script>

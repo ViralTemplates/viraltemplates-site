@@ -1,7 +1,180 @@
 [
   {
-    "slug": "essential-cartoon-ui",
+    "slug": "essential-stud-ui-v2",
     "order": 1,
+    "name": "Essential Stud UI Pack V2",
+    "tagline": "Everything a modern Roblox simulator needs on screen. 21 frames, a loading screen and a full HUD, all in one consistent stud style, and every one of them fully scripted, front end and back end.",
+    "seoTitle": "Roblox Simulator UI Pack V2: 21 Scripted Frames + HUD",
+    "seoDescription": "21 scripted frames and a full HUD for Roblox simulators: shop, season pass, crates, gifting, daily rewards, trading, rebirth, admin panel, ProfileStore saving.",
+    "priceNow": 24.99,
+    "priceWas": 99.99,
+    "payhipId": null,
+    "status": "soon",
+    "badge": {
+      "label": "NEW",
+      "tone": "red"
+    },
+    "licensesRemaining": null,
+    "video": null,
+    "shipCta": "Stop rebuilding the basics. Get a production-ready asset pack and focus on what makes your game stand out.",
+    "images": [
+      {
+        "src": "essential-stud-ui-v2-1",
+        "width": 1920,
+        "height": 1080,
+        "alt": "Essential UI Pack V2 cover: the Shop frame with an ULTRA Starter Pack and a Server x2 Luck boost, flanked by the Index, Trade, Daily Rewards and spin wheel frames over a blurred stud-built map."
+      },
+      {
+        "src": "essential-stud-ui-v2-2",
+        "width": 1600,
+        "height": 900,
+        "alt": "V2 at a glance: Index, Shop, Inventory, Rebirth, Daily Rewards, Golden Crate, Trade and Admin Panel frames under a banner reading 21 Frames, Full HUD, Fully Scripted."
+      },
+      {
+        "src": "essential-stud-ui-v2-3",
+        "width": 1600,
+        "height": 900,
+        "alt": "Shops and monetisation: the scrolling Shop with a Season Pass and an Exclusive Legendary Crate, a Gear Shop counting down to its next restock, Golden Crate odds and a Gift frame for sending items to other players."
+      },
+      {
+        "src": "essential-stud-ui-v2-4",
+        "width": 1600,
+        "height": 900,
+        "alt": "Rewards and retention: a free spin wheel with paid extra spins, a seven-day Daily Rewards grid with a Skip All button, Friends invite rewards, Group Rewards and an Offline Earnings claim with a x2 option."
+      },
+      {
+        "src": "essential-stud-ui-v2-5",
+        "width": 1600,
+        "height": 900,
+        "alt": "Progression: the Index collection book, an Inventory with item details, a Rebirth multiplier screen, Upgrades, the side-by-side Trade window and a hotbar with its backpack."
+      },
+      {
+        "src": "essential-stud-ui-v2-6",
+        "width": 1600,
+        "height": 900,
+        "alt": "Game and admin: the Admin Panel with announcement and event controls, Settings sliders and toggles, an Update Log, NPC dialogue replies, a confirm prompt, an item info popup and the loading screen."
+      },
+      {
+        "src": "essential-stud-ui-v2-7",
+        "width": 1600,
+        "height": 900,
+        "alt": "The full in-game HUD: side menu, quick-travel bar, reward timers, promo buttons, currency counters, the hotbar and boost timers laid over a stud-built map."
+      },
+      {
+        "src": "essential-stud-ui-v2-8",
+        "width": 1600,
+        "height": 900,
+        "alt": "Every frame fully scripted: a checklist of 24 systems from Robux Shop and Season Pass to Trading and Admin Panel, with ProfileStore saving, server-side checks, config-driven setup and admin commands."
+      }
+    ],
+    "includes": [
+      {
+        "category": "Shops & Monetisation",
+        "emoji": "🛒",
+        "items": [
+          "Shop: game passes, products, bundles, a starter pack, a season pass, timed server boosts and a codes box, in one scrolling shop",
+          "Gear Shop: limited stock that restocks on a timer. Buy with cash or Robux",
+          "Crates: open x1, x3, x10 or on auto, with the odds shown",
+          "Gifting: send any Robux item to a player in the server or by username"
+        ]
+      },
+      {
+        "category": "Rewards & Retention",
+        "emoji": "🎁",
+        "items": [
+          "Daily Rewards: a 7-day streak with a big Day 7 reward and a Robux \"Skip All\"",
+          "Time Rewards: rewards for staying in the game longer",
+          "Spin Wheel: a free spin on a timer, extra spins for Robux",
+          "Offline Earnings: players collect what they earned while away, or double it with Robux",
+          "Group Rewards: a free reward for joining your group",
+          "Invite Friends: rewards for bringing friends into the game"
+        ]
+      },
+      {
+        "category": "Progression",
+        "emoji": "📈",
+        "items": [
+          "Index: a collection book for each world, with progress bars and completion rewards",
+          "Inventory: search, filter, equip and favourite items",
+          "Hotbar & Backpack: a hotbar with a searchable backpack",
+          "Rebirth: reset for a bigger multiplier, or skip with Robux",
+          "Upgrades: spend cash to level up stats",
+          "Trading: trade requests, side-by-side offers, and both players ready up to confirm"
+        ]
+      },
+      {
+        "category": "Game & Admin",
+        "emoji": "🛡️",
+        "items": [
+          "Admin Panel: send announcements, start events, restart servers and give cash",
+          "Settings: music and SFX sliders, graphics and particle toggles",
+          "Update Log: patch notes with a \"NEW!\" tag on the latest update",
+          "NPC Dialogue: reply options when talking to NPCs",
+          "Loading Screen: progress bar, tips and a skip button",
+          "Popups: notifications, confirm prompts, item info, and player and item pickers"
+        ]
+      },
+      {
+        "category": "Full HUD",
+        "emoji": "🖥️",
+        "items": [
+          "Side menu and quick-travel bar",
+          "Currency display",
+          "Hotbar with backpack",
+          "Reward tabs with live timers",
+          "Boost timers and notification badges",
+          "Promo buttons"
+        ]
+      },
+      {
+        "category": "Under the Hood",
+        "emoji": "⚙️",
+        "items": [
+          "ProfileStore data saving",
+          "Server-side checks on every purchase",
+          "Config modules for prices, rewards, timers and products. No need to touch the core scripts",
+          "Admin commands: GiveCash, GivePack, GivePass and GiveProduct",
+          "Clean, organised code with every button and template clearly named"
+        ]
+      }
+    ],
+    "features": [
+      {
+        "title": "Clean, modular code",
+        "body": "Server-authoritative architecture with commented Luau. Easy to extend, easy to learn from."
+      },
+      {
+        "title": "Polished UI",
+        "body": "21 frames, a loading screen and a full HUD, all in one consistent stud style."
+      },
+      {
+        "title": "Config-driven",
+        "body": "Drop it in, set your config, play. Prices, rewards and timers live in config files, not in the core scripts."
+      },
+      {
+        "title": "Built for retention",
+        "body": "Reward loops, progression systems, and monetization hooks"
+      }
+    ],
+    "faq": [
+      {
+        "q": "Do I need to know how to script?",
+        "a": "No. Everything is scripted. Set prices, rewards and timers in the config files."
+      },
+      {
+        "q": "Can I change the look?",
+        "a": "Yes. Every window uses the same templates, so recolouring and reskinning stays consistent."
+      },
+      {
+        "q": "How is V2 different from the original Essential Stud UI Pack?",
+        "a": "Every frame is redesigned and there are 14 brand-new ones: 21 frames in total, plus a loading screen and a full HUD. The original pack is still sold separately."
+      }
+    ],
+    "customLine": "Want V2 in your game's colours, or a window it does not ship with? We restyle the stud templates and build new frames on the same scripted system, so they match the rest."
+  },
+  {
+    "slug": "essential-cartoon-ui",
+    "order": 2,
     "name": "Essential Cartoon UI Pack",
     "tagline": "A complete pack of bold, cartoon-styled UI elements. Buttons, menus, frames, and HUD components. White panels and heavy outlines that hold up against bright, colourful Roblox maps.",
     "seoTitle": "Cartoon Roblox UI Pack: 11+ Systems · Essential Cartoon",
@@ -129,7 +302,7 @@
   },
   {
     "slug": "essential-stud-ui",
-    "order": 2,
+    "order": 3,
     "name": "Essential Stud UI Pack",
     "tagline": "A complete pack of clean, customizable UI elements. Buttons, menus, frames, and HUD components. Drop into any Roblox game and restyle in minutes for a polished, professional look.",
     "seoTitle": "Roblox UI Pack: 11+ Scripted Systems · Essential Stud UI",
@@ -257,7 +430,7 @@
   },
   {
     "slug": "jump-for-template",
-    "order": 3,
+    "order": 4,
     "name": "Jump For ___ Template",
     "tagline": "This premium Roblox game template gives you a complete, ready to use game structure, consisting of core scripts, a fully built map, and polished UI, all designed for smooth gameplay and strong player retention.",
     "seoTitle": "Jump For ___ Roblox Obby Template · Ready to Publish",

@@ -8,6 +8,9 @@
 import fs from "node:fs";
 import { execSync } from "node:child_process";
 
+// Product pages each carry the custom band, so page counts follow the data.
+const PRODUCT_COUNT = JSON.parse(fs.readFileSync("src/_data/products.json", "utf8")).length;
+
 const CASES = [
   {
     name: "duplicate review body is caught",
@@ -168,22 +171,23 @@ const CASES = [
     expect: /customLine shared by essential-(cartoon|stud)-ui and essential-(cartoon|stud)-ui/,
   },
   {
-    // The band renders on all three product pages, so one repeat there puts
-    // the claim on four pages.
+    // The band renders on every product page, so one repeat there puts the
+    // claim on one page per product plus /custom/.
     name: "the years claim repeated on a product page is caught",
     file: "src/_includes/components/custom-band.njk",
     apply: (s) => s.replace(
       "{{ product.customLine }}",
       "{{ product.customLine }} Backed by {{ custom.experienceYears }} years of Roblox development."
     ),
-    expect: /experienceYears claim \(\d+ years\) appears on 4 page\(s\)/,
+    // One page per product plus /custom/ itself.
+    expect: new RegExp(`experienceYears claim \\(\\d+ years\\) appears on ${PRODUCT_COUNT + 1} page\\(s\\)`),
   },
   {
     name: "payhip.js loading on /custom/ is caught",
     file: "src/_includes/layouts/base.njk",
     apply: (s) => s.replace(
       '{%- if product %}\n<script src="{{ "/assets/js/gallery.js" | asset }}" defer></script>',
-      '{%- if product or customPage %}\n<script src="{{ "/assets/js/gallery.js" | asset }}" defer></script>'
+      '{%- if customPage %}\n<script src="https://payhip.com/payhip.js" defer></script>\n{%- endif %}\n{%- if product %}\n<script src="{{ "/assets/js/gallery.js" | asset }}" defer></script>'
     ),
     expect: /payhip\.js referenced on \/custom\//,
   },

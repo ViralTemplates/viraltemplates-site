@@ -12,6 +12,15 @@ const pages = [];
   }
 })("_site");
 
+// Which pages sell something, and which carry a video, come from the product
+// data itself, so releasing a product (status "soon" -> "live") or adding a
+// video needs no edit here. A product that is not live has no buy button and
+// must not load payhip.js.
+const products = JSON.parse(fs.readFileSync("src/_data/products.json", "utf8"));
+const pageOf = (url) => (url.match(/^\/([^/]+)\/index\.html$/) || [])[1];
+const liveSlugs = new Set(products.filter((p) => p.status === "live").map((p) => p.slug));
+const videoSlugs = new Set(products.filter((p) => p.video).map((p) => p.slug));
+
 let fail = 0;
 const bad = (m) => {
   console.log("  x " + m);
@@ -88,7 +97,7 @@ for (const file of pages.sort()) {
   console.log("  json-ld " + types.join(", "));
   expect(blocks.length, 1, url + ": JSON-LD blocks");
 
-  const isProduct = /^\/(jump-for-template|essential-stud-ui|essential-cartoon-ui)\//.test(url);
+  const isProduct = liveSlugs.has(pageOf(url));
   const hasPayhip = html.includes("payhip.com/payhip.js");
   if (hasPayhip !== isProduct) {
     bad(`payhip.js present=${hasPayhip}, product page=${isProduct}`);
@@ -121,7 +130,7 @@ for (const file of pages.sort()) {
   // Video-bearing product pages carry exactly one iframe, on the
   // youtube-nocookie host, lazy and titled. Every other page carries none.
   const iframes = [...html.matchAll(/<iframe\b[^>]*>/g)].map((m) => m[0]);
-  const expectsVideo = /^\/(essential-stud-ui|essential-cartoon-ui)\//.test(url);
+  const expectsVideo = videoSlugs.has(pageOf(url));
   if (iframes.length !== (expectsVideo ? 1 : 0)) {
     bad(`${iframes.length} iframe(s), expected ${expectsVideo ? 1 : 0}`);
   }
@@ -151,7 +160,11 @@ for (const file of pages.sort()) {
   }
 
   // Backstop only — the authoritative check runs against main.css in
-  // check-content.mjs. Word-bounded so "absorb" cannot trip "orb".
+  // check-content.mjs. Word-bounded so "absorb" cannot trip "orb". Scoped to
+  // what can draw an effect (<style> blocks, style and class attributes), so
+  // product copy such as a "particle toggles" settings line is not a hit.
+  const styleSurface = [...html.matchAll(/<style\b[^>]*>[\s\S]*?<\/style>|\s(?:style|class)="[^"]*"/g)]
+    .map((m) => m[0]).join("\n");
   for (const [label, re] of Object.entries({
     "inline glassmorphism": /backdrop-filter:\s*blur/i,
     "orb": /\borbs?\b/i,
@@ -159,7 +172,7 @@ for (const file of pages.sort()) {
     "spotlight": /\bspotlight\b/i,
     "noise grain": /\bnoise\b/i,
   })) {
-    if (re.test(html)) bad("forbidden artefact referenced inline: " + label);
+    if (re.test(styleSurface)) bad("forbidden artefact referenced inline: " + label);
   }
 }
 

@@ -8,7 +8,14 @@ const SRC = "_source-images";
 const OUT = "src/assets/img";
 mkdirSync(OUT, { recursive: true });
 
-// source file -> output basename
+// The gallery stage is a fixed 16:9 frame with object-fit: cover, so a master
+// that is not 16:9 would lose its top and bottom (where the section headings
+// sit). Those are letterboxed onto a 16:9 canvas in the stage's own
+// --surface-raised colour instead, which also flattens their transparent
+// rounded corners. Output keeps the master's width; nothing is upscaled.
+const STAGE_BG = "#141C30";
+
+// source file -> output basename, or { out, letterbox: true }
 const SHOTS = {
   "JumpTemplate1Main.jpg": "jump-for-template-1",
   "JumpTemplate1_2.jpg": "jump-for-template-2",
@@ -16,17 +23,32 @@ const SHOTS = {
   "EssentialStudUiPackMain.jpg": "essential-stud-ui-1",
   "EssentialStudUiPack_2.jpg": "essential-stud-ui-2",
   "EssentialStudUiPack_3.jpg": "essential-stud-ui-3",
+  "StudUiV2Main.jpg": "essential-stud-ui-v2-1",
+  "StudUiV2_Overview.webp": { out: "essential-stud-ui-v2-2", letterbox: true },
+  "StudUiV2_Shops.webp": { out: "essential-stud-ui-v2-3", letterbox: true },
+  "StudUiV2_Rewards.webp": { out: "essential-stud-ui-v2-4", letterbox: true },
+  "StudUiV2_Progression.webp": { out: "essential-stud-ui-v2-5", letterbox: true },
+  "StudUiV2_GameAdmin.webp": { out: "essential-stud-ui-v2-6", letterbox: true },
+  "StudUiV2_HUD.webp": { out: "essential-stud-ui-v2-7", letterbox: true },
+  "StudUiV2_Scripted.webp": { out: "essential-stud-ui-v2-8", letterbox: true },
   "CartoonUiPackMain.jpg": "essential-cartoon-ui-1",
   "CartoonUiPack_2.jpg": "essential-cartoon-ui-2",
   "CartoonUiPack_3.jpg": "essential-cartoon-ui-3",
 };
 
 
-for (const [name, base] of Object.entries(SHOTS)) {
+for (const [name, spec] of Object.entries(SHOTS)) {
+  const { out: base, letterbox = false } = typeof spec === "string" ? { out: spec } : spec;
   const src = path.join(SRC, name);
   if (!existsSync(src)) { console.warn(`skip (missing): ${src}`); continue; }
-  const img = sharp(src);
-  const { width, height } = await img.metadata();
+  let img = sharp(src);
+  let { width, height } = await img.metadata();
+  if (letterbox) {
+    height = Math.round((width * 9) / 16);
+    img = sharp(await img.flatten({ background: STAGE_BG })
+      .resize(width, height, { fit: "contain", background: STAGE_BG })
+      .png().toBuffer());
+  }
   await img.clone().jpeg({ quality: 82, mozjpeg: true, chromaSubsampling: "4:4:4" })
     .toFile(path.join(OUT, `${base}.jpg`));
   await img.clone().webp({ quality: 80, effort: 6 })
