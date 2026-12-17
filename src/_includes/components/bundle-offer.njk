@@ -31,7 +31,7 @@
 
   <div class="bundle__offer">
     <p class="whypay bundle__why">Why pay <s>{{ bundle.wasPrice }}</s>?</p>
-    <p class="bundle__price">{{ bundle.price }}</p>
+    <p class="bundle__price">{{ bundle.price }}<span class="cur">USD</span></p>
     <span class="badge-sale bundle__saving">{{ bundle.saving }}</span>
     <a class="btn btn--primary payhip-buy-button bundle__btn"
        data-product="{{ bundle.payhipId }}"

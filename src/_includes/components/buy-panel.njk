@@ -2,7 +2,7 @@
     buy-button.njk and is untouched. Expects `product`. -#}
 <div class="buypanel">
   <p class="whypay buypanel__why">Why pay <s>${{ product.priceWas | money }}</s>?</p>
-  <p class="buypanel__price">${{ product.priceNow | money }}</p>
+  <p class="buypanel__price">${{ product.priceNow | money }}<span class="cur">USD</span></p>
 
   <div class="buypanel__meta">
     <span class="badge-sale">{{ product.priceNow | percentOff(product.priceWas) }}% off</span>

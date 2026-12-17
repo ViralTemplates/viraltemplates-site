@@ -30,7 +30,7 @@ eleventyExcludeFromCollections: true
       <h2 class="footer__heading">Or go straight to a product</h2>
       <ul class="footer__list">
         {%- for p in products %}
-        <li><a href="/{{ p.slug }}/">{{ p.name }}, ${{ p.priceNow | money }}</a></li>
+        <li><a href="/{{ p.slug }}/">{{ p.name }}, ${{ p.priceNow | money }} USD</a></li>
         {%- endfor %}
         <li><a href="/contact/">Contact us</a></li>
       </ul>

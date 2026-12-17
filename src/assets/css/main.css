@@ -1559,6 +1559,18 @@ main,
   text-decoration-thickness: 2px;
 }
 
+/* Currency code after the live price, so "$" is never ambiguous. Scales with
+   the price it follows (cards, panel, buy bar, bundle) but stays well below
+   it, muted, so the figure is still what reads first. */
+.cur {
+  margin-left: 0.3em;
+  font-family: var(--font-sans);
+  font-size: max(11px, 0.38em);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
 /* Pinned to the bottom so buttons line up across rows of unequal text. It is
    a span styled as the primary button: the whole card is already the link. */
 .pcard__action {
@@ -2404,9 +2416,6 @@ html.js .spark__dot::after {
   line-height: 1.1;
   color: var(--text);
   font-variant-numeric: tabular-nums;
-  display: flex;
-  align-items: baseline;
-  gap: var(--s-3);
 }
 
 .bundle__why {
