@@ -1,0 +1,8 @@
+{#- Link to the playable demo on Roblox. Renders only when the product has a
+    demoUrl in products.json. Expects `product`; optional `demoBlock`. -#}
+{%- if product.demoUrl %}
+<a class="btn btn--ghost{{ " btn--block" if demoBlock }}" href="{{ product.demoUrl }}" rel="noopener" target="_blank">
+  <svg class="btn__arrow" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 2.5v11l9-5.5z"/></svg>
+  Try in Roblox
+</a>
+{%- endif %}

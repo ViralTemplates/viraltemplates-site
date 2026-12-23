@@ -2020,6 +2020,10 @@ html.js .spark__dot::after {
   max-width: 62ch;
 }
 
+.pd__demo {
+  margin-top: var(--s-5);
+}
+
 .pd__crumbs {
   margin-bottom: var(--s-8);
   color: var(--text-muted);

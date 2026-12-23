@@ -43,8 +43,8 @@
          role="tabpanel"
          aria-labelledby="dot-{{ product.slug }}-{{ loop.index }}">
       <picture>
-        <source srcset="/assets/img/{{ image.src }}.webp" type="image/webp">
-        <img src="/assets/img/{{ image.src }}.jpg"
+        <source srcset="{{ ("/assets/img/" + image.src + ".webp") | asset }}" type="image/webp">
+        <img src="{{ ("/assets/img/" + image.src + ".jpg") | asset }}"
              width="{{ image.width }}" height="{{ image.height }}"
              alt="{{ image.alt }}"
              {% if first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}

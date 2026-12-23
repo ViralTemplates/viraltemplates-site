@@ -198,9 +198,11 @@ let failed = 0;
 
 for (const testCase of CASES) {
   const original = fs.readFileSync(testCase.file, "utf8");
-  const mutated = testCase.apply(original);
+  // Git may check files out with CRLF; the multi-line patterns are written in LF.
+  const normalised = original.replace(/\r\n/g, "\n");
+  const mutated = testCase.apply(normalised);
 
-  if (mutated === original) {
+  if (mutated === normalised) {
     console.log(`  x ${testCase.name}: mutation did not apply — the test itself is stale`);
     failed++;
     continue;

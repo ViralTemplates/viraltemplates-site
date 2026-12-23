@@ -3,9 +3,9 @@
     "slug": "essential-stud-ui-v2",
     "order": 1,
     "name": "Essential Stud UI Pack V2",
-    "tagline": "Everything a modern Roblox simulator needs on screen. 21 frames, a loading screen and a full HUD, all in one consistent stud style, and every one of them fully scripted, front end and back end.",
-    "seoTitle": "Roblox Stud UI Pack V2: 21 Scripted Frames + HUD",
-    "seoDescription": "21 scripted frames and a full HUD for Roblox simulators: shop, season pass, crates, gifting, daily rewards, trading, rebirth, admin panel, ProfileStore saving.",
+    "tagline": "Everything a modern Roblox simulator needs on screen. 25 frames, a loading screen and a full HUD, all in one consistent stud style, and every one of them fully scripted, front end and back end.",
+    "seoTitle": "Roblox Stud UI Pack V2: 25 Scripted Frames + HUD",
+    "seoDescription": "25 scripted frames and a full HUD for Roblox: shop, lucky blocks, trading, daily rewards, rebirth, player bases, live events and a 21-command admin panel.",
     "priceNow": 24.99,
     "priceWas": 99.99,
     "payhipId": "mt2R8",
@@ -15,56 +15,57 @@
       "tone": "red"
     },
     "licensesRemaining": null,
-    "video": null,
+    "video": "Q0ad7-PRBrE",
+    "demoUrl": "https://www.roblox.com/games/124707367824262/Essential-STUD-UI-Pack",
     "shipCta": "Stop rebuilding the basics. Get a production-ready asset pack and focus on what makes your game stand out.",
     "images": [
       {
         "src": "essential-stud-ui-v2-1",
         "width": 1920,
         "height": 1080,
-        "alt": "Essential UI Pack V2 cover: the Shop frame with an ULTRA Starter Pack and a Server x2 Luck boost, flanked by the Index, Trade, Daily Rewards and spin wheel frames over a blurred stud-built map."
+        "alt": "Essential UI Pack V2 cover: the Shop frame with an ULTRA Starter Pack and a Server x2 Luck boost, flanked by the Index, Trade, Daily Rewards and spin wheel frames, above a banner reading 25 Frames, Full HUD, Fully Scripted."
       },
       {
         "src": "essential-stud-ui-v2-2",
-        "width": 1600,
-        "height": 900,
-        "alt": "V2 at a glance: Index, Shop, Inventory, Rebirth, Daily Rewards, Golden Crate, Trade and Admin Panel frames under a banner reading 21 Frames, Full HUD, Fully Scripted."
+        "width": 1920,
+        "height": 1080,
+        "alt": "V2 at a glance: Index, Shop, Inventory, Rebirth, Daily Rewards, Golden Lucky Block, Trade and Admin Panel frames under a banner reading 25 Frames, Full HUD, Fully Scripted."
       },
       {
         "src": "essential-stud-ui-v2-3",
-        "width": 1600,
-        "height": 900,
-        "alt": "Shops and monetisation: the scrolling Shop with a Season Pass and an Exclusive Legendary Crate, a Gear Shop counting down to its next restock, Golden Crate odds and a Gift frame for sending items to other players."
+        "width": 1920,
+        "height": 1080,
+        "alt": "Shops and monetisation: the scrolling Shop with an Exclusive Legendary Lucky Block and a starter pack, a Gear Shop counting down to its next restock, Golden Lucky Block odds with x1, x3, x5 and auto opening, and a Gift frame."
       },
       {
         "src": "essential-stud-ui-v2-4",
-        "width": 1600,
-        "height": 900,
+        "width": 1920,
+        "height": 1080,
         "alt": "Rewards and retention: a free spin wheel with paid extra spins, a seven-day Daily Rewards grid with a Skip All button, Friends invite rewards, Group Rewards and an Offline Earnings claim with a x2 option."
       },
       {
         "src": "essential-stud-ui-v2-5",
-        "width": 1600,
-        "height": 900,
+        "width": 1920,
+        "height": 1080,
         "alt": "Progression: the Index collection book, an Inventory with item details, a Rebirth multiplier screen, Upgrades, the side-by-side Trade window and a hotbar with its backpack."
       },
       {
         "src": "essential-stud-ui-v2-6",
         "width": 1600,
         "height": 900,
-        "alt": "Game and admin: the Admin Panel with announcement and event controls, Settings sliders and toggles, an Update Log, NPC dialogue replies, a confirm prompt, an item info popup and the loading screen."
+        "alt": "Game and admin: the Admin Panel with announcement and event controls, Settings sliders and toggles, an Update Log, a confirm prompt and the loading screen."
       },
       {
         "src": "essential-stud-ui-v2-7",
-        "width": 1600,
-        "height": 900,
+        "width": 1920,
+        "height": 1080,
         "alt": "The full in-game HUD: side menu, quick-travel bar, reward timers, promo buttons, currency counters, the hotbar and boost timers laid over a stud-built map."
       },
       {
         "src": "essential-stud-ui-v2-8",
-        "width": 1600,
-        "height": 900,
-        "alt": "Every frame fully scripted: a checklist of 24 systems from Robux Shop and Season Pass to Trading and Admin Panel, with ProfileStore saving, server-side checks, config-driven setup and admin commands."
+        "width": 1920,
+        "height": 1080,
+        "alt": "Every frame fully scripted: a checklist of 24 systems from Robux Shop and Limited Stock to Trading, Player Bases and Admin Panel, with ProfileStore saving, server-side checks, config-driven setup and admin commands."
       }
     ],
     "includes": [
@@ -72,10 +73,14 @@
         "category": "Shops & Monetisation",
         "emoji": "🛒",
         "items": [
-          "Shop: game passes, products, bundles, a starter pack, a season pass, timed server boosts and a codes box, in one scrolling shop",
-          "Gear Shop: limited stock that restocks on a timer. Buy with cash or Robux",
-          "Crates: open x1, x3, x10 or on auto, with the odds shown",
-          "Gifting: send any Robux item to a player in the server or by username"
+          "Shop: game passes, products, bundles, a starter pack and timed server boosts, in one scrolling shop",
+          "Lucky Blocks: open x1, x3, x5 or on auto, with a full-screen reveal. Odds are shown and Luck boosts the rare drops",
+          "Gifting: send any Robux item to a player in the server or by username",
+          "Boosts & Potions: 2x Cash and 2x Wins potions, plus server-wide boosts that stack up with every purchase",
+          "Gear Shop: stock that restocks on a timer. Buy with cash or Robux",
+          "Extra Shop & Limited Stands: tiered upgrades, plus limited items with global stock across every server",
+          "Codes: a codes box in the shop, with expiry dates and use limits, kept server-side",
+          "Sell: sell your items for cash"
         ]
       },
       {
@@ -83,58 +88,84 @@
         "emoji": "🎁",
         "items": [
           "Daily Rewards: a 7-day streak with a big Day 7 reward and a Robux \"Skip All\"",
-          "Time Rewards: rewards for staying in the game longer",
-          "Spin Wheel: a free spin on a timer, extra spins for Robux",
+          "Spin Wheel: a free spin every 4 hours, extra spins for Robux",
           "Offline Earnings: players collect what they earned while away, or double it with Robux",
-          "Group Rewards: a free reward for joining your group",
-          "Invite Friends: rewards for bringing friends into the game"
+          "Time Rewards: rewards for staying in the game longer",
+          "Invite Friends: a cash boost for playing with friends, plus rewards for bringing them in",
+          "Group Rewards: a free reward for joining your group"
         ]
       },
       {
         "category": "Progression",
         "emoji": "📈",
         "items": [
-          "Index: a collection book for each world, with progress bars and completion rewards",
+          "Trading: add items on both sides with their total value shown, then both ready up for a 5-second countdown",
+          "Bases: players place items in their base to earn cash every second. 3 bases included",
           "Inventory: search, filter, equip and favourite items",
-          "Hotbar & Backpack: a hotbar with a searchable backpack",
+          "Index: a collection book for each world, with progress bars, Gold and Diamond mutations and completion rewards",
           "Rebirth: reset for a bigger multiplier, or skip with Robux",
-          "Upgrades: spend cash to level up stats",
-          "Trading: trade requests, side-by-side offers, and both players ready up to confirm"
+          "Upgrades: Walk Speed, Cash Multiplier, Luck, Backpack Space and Base Slots, plus a custom walk speed",
+          "Hotbar & Backpack: 9-slot hotbar with a searchable backpack"
         ]
       },
       {
         "category": "Game & Admin",
         "emoji": "🛡️",
         "items": [
-          "Admin Panel: send announcements, start events, restart servers and give cash",
-          "Settings: music and SFX sliders, graphics and particle toggles",
-          "Update Log: patch notes with a \"NEW!\" tag on the latest update",
-          "NPC Dialogue: reply options when talking to NPCs",
+          "Admin Panel: 21 commands, from announcements, server boosts and restarts to giving cash and items, teleports, kicks and bans",
+          "Events: Meteor Shower, Disco Party and Deep Freeze. Start one now or schedule it, in one server or every server",
+          "Settings: music and SFX sliders, graphics, particles, vibration and who can trade with you",
           "Loading Screen: progress bar, tips and a skip button",
-          "Popups: notifications, confirm prompts, item info, and player and item pickers"
+          "Popups: notifications, confirm prompts, item info, and player and item pickers",
+          "Update Log: patch notes with a \"NEW!\" tag on the latest update",
+          "NPC Dialogue: a reply-options window, ready to hook up to your NPCs"
         ]
       },
       {
         "category": "Full HUD",
         "emoji": "🖥️",
         "items": [
-          "Side menu and quick-travel bar",
-          "Currency display",
+          "Side menu, quick-travel bar and currency display",
           "Hotbar with backpack",
-          "Reward tabs with live timers",
-          "Boost timers and notification badges",
-          "Promo buttons"
+          "Reward tabs with live timers, boost timers and notification badges",
+          "Promo buttons",
+          "Windows spring in with the world blurring behind them",
+          "Confetti and screen shake on rewards, vibration on phones and controllers"
+        ]
+      },
+      {
+        "category": "World Models",
+        "emoji": "🗺️",
+        "items": [
+          "Shop, gear and lucky block stands",
+          "Sell, upgrade, limited and invite stands, plus a gift box",
+          "Spin wheel, cash pad and wins pad",
+          "Global leaderboards and player bases",
+          "Walk onto a stand and its window opens"
         ]
       },
       {
         "category": "Under the Hood",
         "emoji": "⚙️",
         "items": [
-          "ProfileStore data saving",
+          "ProfileStore data saving, with Studio playtests kept in a separate data store",
           "Server-side checks on every purchase",
+          "Lucky block odds shown before buying, and paid blocks hidden automatically where they aren't allowed",
           "Config modules for prices, rewards, timers and products. No need to touch the core scripts",
-          "Admin commands: GiveCash, GivePack, GivePass and GiveProduct",
-          "Clean, organised code with every button and template clearly named"
+          "Live Config: change prices, rewards and timers from Creator Hub while servers are running",
+          "Multipliers from rebirths, upgrades, passes, boosts and events all stack automatically",
+          "Economy analytics logged to Creator Hub automatically"
+        ]
+      },
+      {
+        "category": "What You Download",
+        "emoji": "📦",
+        "items": [
+          "Essential UI Pack.rbxm to drop into your own game",
+          "Essential UI Pack.rbxl: a ready-to-go baseplate with everything set up",
+          "Beginner's Guide and Advanced Developer Documentation (PDF)",
+          "Reusable templates for every card, row and window, so adding your own items is copy and paste",
+          "Scale-based sizing throughout, tested on PC, mobile and tablet"
         ]
       }
     ],
@@ -145,7 +176,7 @@
       },
       {
         "title": "Polished UI",
-        "body": "21 frames, a loading screen and a full HUD, all in one consistent stud style."
+        "body": "25 frames, a loading screen and a full HUD, all in one consistent stud style."
       },
       {
         "title": "Config-driven",
@@ -167,7 +198,15 @@
       },
       {
         "q": "How is V2 different from the original Essential Stud UI Pack?",
-        "a": "Every frame is redesigned and there are 14 brand-new ones: 21 frames in total, plus a loading screen and a full HUD. The original pack is still sold separately."
+        "a": "V1 had 11 frames. V2 has 25: every V1 frame redesigned, plus 14 brand-new ones, along with a loading screen and a full HUD. The original pack is still sold separately."
+      },
+      {
+        "q": "Will it work with my existing game data?",
+        "a": "Yes. It saves to its own data store, \"PlayerData\" (Config > Data). If your game already uses that name, change it. Your old data isn't moved over."
+      },
+      {
+        "q": "Do I get future updates?",
+        "a": "Yes. Updates to V2 are free."
       }
     ],
     "customLine": "Want V2 in your game's colours, or a window it does not ship with? We restyle the stud templates and build new frames on the same scripted system, so they match the rest."

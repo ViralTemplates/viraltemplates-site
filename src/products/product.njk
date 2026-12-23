@@ -18,6 +18,12 @@ eleventyComputed:
       <div class="page-head">
         <h1 class="pd__title">{{ product.name }}</h1>
         <p class="pd__lead">{{ product.tagline }}</p>
+        {%- if product.demoUrl %}
+        <div class="pd__demo">
+          {% set demoBlock = false %}
+          {% include "components/demo-button.njk" %}
+        </div>
+        {%- endif %}
       </div>
       {% include "components/gallery.njk" %}
     </div>

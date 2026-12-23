@@ -32,6 +32,12 @@
       <a class="btn btn--crypto btn--block" href="{{ site.discord }}" rel="noopener" target="_blank">Buy with Crypto</a>
     </div>
     {%- endif %}
+    {%- if product.demoUrl %}
+    <div class="buypanel__alt">
+      {% set demoBlock = true %}
+      {% include "components/demo-button.njk" %}
+    </div>
+    {%- endif %}
   </div>
 
   <ul class="buypanel__list">
