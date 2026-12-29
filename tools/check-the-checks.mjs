@@ -13,6 +13,12 @@ const PRODUCT_COUNT = JSON.parse(fs.readFileSync("src/_data/products.json", "utf
 
 const CASES = [
   {
+    name: "a broken Google verification file is caught",
+    file: "src/google-verification.njk",
+    apply: (s) => s.replace("google-site-verification: ", "google-verification: "),
+    expect: /Google verification file has the wrong contents/,
+  },
+  {
     name: "a noindex on a page that should rank is caught",
     file: "src/templates.njk",
     apply: (s) => s.replace("permalink: /templates/", "permalink: /templates/\nnoindex: true"),

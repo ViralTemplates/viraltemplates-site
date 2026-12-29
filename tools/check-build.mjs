@@ -37,6 +37,15 @@ const expect = (count, min, label) => {
   return true;
 };
 
+// Proves to Google Search Console that this site is the owner's. Removing it
+// loses their access, so its absence fails the build. It is not a page either.
+{
+  const name = "google0073b130de9f7cfb.html";
+  const at = pages.indexOf(path.join("_site", name));
+  if (at === -1) bad("Google Search Console verification file missing: " + name);
+  else if (fs.readFileSync(pages.splice(at, 1)[0], "utf8").trim() !== "google-site-verification: " + name) bad("Google verification file has the wrong contents");
+}
+
 // Redirect stubs are not pages: they are checked here and dropped from the rest.
 const redirects = JSON.parse(fs.readFileSync("src/_data/redirects.json", "utf8"));
 for (const { from, to } of redirects) {
