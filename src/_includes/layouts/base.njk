@@ -12,6 +12,7 @@
 <title>{{ title }}</title>
 <meta name="description" content="{{ description }}">
 <link rel="canonical" href="{{ canonical }}">
+<meta name="robots" content="{{ "noindex" if noindex else "max-image-preview:large" }}">
 
 <meta property="og:type" content="{{ "product" if product else "website" }}">
 <meta property="og:site_name" content="{{ site.siteName }}">
@@ -55,42 +56,32 @@
   "logo": site.url + "/assets/img/vt-logo.png",
   "image": ogImage,
   "description": site.description,
-  "sameAs": [site.discord, site.twitter]
+  "sameAs": [site.discord, site.twitter, site.youtube],
+  "hasMerchantReturnPolicy": { "@type": "MerchantReturnPolicy", "merchantReturnLink": site.url + "/terms/" }
 } | jsonld | safe }}</script>
 
-{%- if product %}
+{%- if page.url == "/" %}
+{#- Tells Google the name to show above the result, instead of the bare domain. -#}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": product.name,
-  "description": product.tagline,
-  "sku": product.payhipId or product.slug,
-  "brand": { "@type": "Brand", "name": site.siteName },
-  "image": [site.url + "/assets/img/" + product.images[0].src + ".jpg"],
-  "offers": {
-    "@type": "Offer",
-    "url": canonical,
-    "price": product.priceNow,
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock" if product.status == "live" else "https://schema.org/PreOrder",
-    "seller": { "@type": "Organization", "name": site.siteName }
-  }
+  "@type": "WebSite",
+  "name": site.siteName,
+  "url": site.url + "/"
 } | jsonld | safe }}</script>
-{%- if productRating %}
-{#- Own-product reviews only, and only when there are some: an AggregateRating
-    with a count of zero is invalid, so the block is simply absent. -#}
+{%- endif %}
+
+{%- if product %}
+<script type="application/ld+json">{{ product | productSchema(site, productRating, reviews | reviewsFor(product.slug), canonical) | jsonld | safe }}</script>
+{%- if product.video %}
 <script type="application/ld+json">{{ {
   "@context": "https://schema.org",
-  "@type": "Product",
-  "name": product.name,
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": productRating.averageOutOf5,
-    "bestRating": 5,
-    "worstRating": 1,
-    "ratingCount": productRating.ratedCount,
-    "reviewCount": productRating.reviewCount
-  }
+  "@type": "VideoObject",
+  "name": product.name + " video",
+  "description": product.tagline,
+  "thumbnailUrl": "https://i.ytimg.com/vi/" + product.video + "/maxresdefault.jpg",
+  "uploadDate": product.videoUploaded,
+  "duration": product.videoLength,
+  "embedUrl": "https://www.youtube-nocookie.com/embed/" + product.video
 } | jsonld | safe }}</script>
 {%- endif %}
 <script type="application/ld+json">{{ {

@@ -13,6 +13,30 @@ const PRODUCT_COUNT = JSON.parse(fs.readFileSync("src/_data/products.json", "utf
 
 const CASES = [
   {
+    name: "a noindex on a page that should rank is caught",
+    file: "src/templates.njk",
+    apply: (s) => s.replace("permalink: /templates/", "permalink: /templates/\nnoindex: true"),
+    expect: /noindex belongs on the 404 page/,
+  },
+  {
+    name: "a JSON-LD review that is not on the page is caught",
+    file: "eleventy.config.js",
+    apply: (s) => s.replace("reviewBody: r.text", 'reviewBody: r.text + " Bought twice."'),
+    expect: /review in JSON-LD but none on the page/,
+  },
+  {
+    name: "a redirect to a page that does not exist is caught",
+    file: "src/_data/redirects.json",
+    apply: (s) => s.replace('"to": "/essential-stud-ui/"', '"to": "/essential-stud/"'),
+    expect: /points at a page that does not exist/,
+  },
+  {
+    name: "a rating dropped from the Product JSON-LD is caught",
+    file: "eleventy.config.js",
+    apply: (s) => s.replace("schema.aggregateRating =", "schema.rating ="),
+    expect: /Product JSON-LD rating does not match/,
+  },
+  {
     name: "a stylesheet that no longer blocks first paint is caught",
     file: "src/_includes/layouts/base.njk",
     apply: (s) => s.replace('<link rel="stylesheet" href=', '<link rel="preload" as="style" onload="this.rel=\'stylesheet\'" href='),

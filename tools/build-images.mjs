@@ -176,11 +176,19 @@ console.log("MainLogo.jpg -> og-default.jpg");
 
 // Per-product link preview (products.json ogImage): the 16:9 cover widened to
 // the 1200x630 card shape rather than cropped, so its banner stays whole.
-{
-  const { img } = await fillToStage(path.join(SRC, "StudUiV2Main.png"), { inset: 0, out: { width: 1200, height: 630 } });
-  await img.jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(OUT, "og-essential-stud-ui-v2.jpg"));
-  console.log("StudUiV2Main.png -> og-essential-stud-ui-v2.jpg (1200x630)");
+for (const [name, slug] of Object.entries({
+  "StudUiV2Main.png": "essential-stud-ui-v2",
+  "EssentialStudUiPackMain.jpg": "essential-stud-ui",
+  "CartoonUiPackMain.jpg": "essential-cartoon-ui",
+})) {
+  const { img } = await fillToStage(path.join(SRC, name), { inset: 0, out: { width: 1200, height: 630 } });
+  await img.jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(OUT, `og-${slug}.jpg`));
+  console.log(`${name} -> og-${slug}.jpg (1200x630)`);
 }
+// Jump For is a scene, not a framed banner: widening smears its edge, while the
+// crop only trims sky and ground.
+await sharp(path.join(SRC, "JumpTemplate1Main.jpg")).resize(1200, 630, { fit: "cover" })
+  .jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(OUT, "og-jump-for-template.jpg"));
 
 // Wordmark: transparent PNG, keep alpha. Header/footer use the small one.
 await sharp(path.join(SRC, "MainVTLogo.png")).png({ compressionLevel: 9, palette: true }).toFile(path.join(OUT, "vt-logo.png"));

@@ -3,9 +3,10 @@
     "slug": "essential-stud-ui-v2",
     "order": 1,
     "name": "Essential Stud UI Pack V2",
+    "kind": "Fully scripted Roblox UI pack",
     "tagline": "Everything a modern Roblox simulator needs on screen. 25 frames, a loading screen and a full HUD, all in one consistent stud style, and every one of them fully scripted, front end and back end.",
     "seoTitle": "Roblox Stud UI Pack V2: 25 Scripted Frames + HUD",
-    "seoDescription": "25 scripted frames and a full HUD for Roblox: shop, lucky blocks, trading, daily rewards, rebirth, player bases, live events and a 21-command admin panel.",
+    "seoDescription": "Scripted stud UI pack for Roblox simulators: 25 frames and a full HUD with shop, lucky blocks, trading, daily rewards, rebirth, events and admin panel.",
     "priceNow": 24.99,
     "priceWas": null,
     "priceRobux": 6555,
@@ -39,6 +40,8 @@
     },
     "licensesRemaining": null,
     "video": "Q0ad7-PRBrE",
+    "videoUploaded": "2026-12-23T01:58:14-08:00",
+    "videoLength": "PT1M15S",
     "videoPoster": "essential-stud-ui-v2-7",
     "demoUrl": "https://www.roblox.com/games/124707367824262/Essential-STUD-UI-Pack",
     "shipCta": "Stop rebuilding the basics. Get a production-ready asset pack and focus on what makes your game stand out.",
@@ -239,6 +242,7 @@
     "slug": "essential-cartoon-ui",
     "order": 2,
     "name": "Essential Cartoon UI Pack",
+    "kind": "Fully scripted Roblox UI pack",
     "tagline": "A complete pack of bold, cartoon-styled UI elements. Buttons, menus, frames, and HUD components. White panels and heavy outlines that hold up against bright, colourful Roblox maps.",
     "seoTitle": "Cartoon Roblox UI Pack: 11+ Systems · Essential Cartoon",
     "seoDescription": "White-panel cartoon UI for Roblox: shop selling gamepasses and dev products, daily and playtime rewards, prize wheel, codes, and ProfileStore-backed saving.",
@@ -252,6 +256,8 @@
     },
     "licensesRemaining": null,
     "video": "m73Zk19dhxI",
+    "videoUploaded": "2026-09-09T07:05:00-07:00",
+    "videoLength": "PT1M10S",
     "shipCta": "Stop rebuilding the basics. Get a production-ready asset pack and focus on what makes your game stand out.",
     "images": [
       {
@@ -361,12 +367,17 @@
         "a": "You get instant access to download the pack. Open it in Roblox Studio, customise to taste, and you can have it in your game in minutes."
       }
     ],
-    "customLine": "Need the Cartoon pack in your colours, or a screen it does not ship with? We restyle the outlines and panels and add frames that follow the pack's system."
+    "customLine": "Need the Cartoon pack in your colours, or a screen it does not ship with? We restyle the outlines and panels and add frames that follow the pack's system.",
+    "ogImage": {
+      "src": "og-essential-cartoon-ui",
+      "alt": "Essential Cartoon UI Pack overview: a white-panelled Shop with VIP, Teleporter and x2 Speed gamepasses at 29 Robux plus 1K Cash and 100K Cash developer products, a Settings panel with music and SFX volume sliders, a seven-day Daily Rewards grid, a five-segment prize wheel and a Codes redeem box."
+    }
   },
   {
     "slug": "essential-stud-ui",
     "order": 3,
     "name": "Essential Stud UI Pack",
+    "kind": "Fully scripted Roblox UI pack",
     "tagline": "A complete pack of clean, customizable UI elements. Buttons, menus, frames, and HUD components. Drop into any Roblox game and restyle in minutes for a polished, professional look.",
     "seoTitle": "Roblox UI Pack: 11+ Scripted Systems · Essential Stud UI",
     "seoDescription": "Eleven scripted frames and a HUD for Roblox: gamepass shop with gifting, daily logins, playtime rewards, wheel spins and codes, all saved through ProfileStore.",
@@ -380,6 +391,8 @@
     },
     "licensesRemaining": null,
     "video": "Sr4az8oarK0",
+    "videoUploaded": "2026-07-07T23:47:40-07:00",
+    "videoLength": "PT1M10S",
     "shipCta": "Stop rebuilding the basics. Get a production-ready asset pack and focus on what makes your game stand out.",
     "images": [
       {
@@ -489,12 +502,17 @@
         "a": "You get instant access to download the pack. Open it in Roblox Studio, customise to taste, and you can have it in your game in minutes."
       }
     ],
-    "customLine": "We reskin the Stud pack to your game's own palette and build extra frames on the same scripted system, so new screens match the ones in the box."
+    "customLine": "We reskin the Stud pack to your game's own palette and build extra frames on the same scripted system, so new screens match the ones in the box.",
+    "ogImage": {
+      "src": "og-essential-stud-ui",
+      "alt": "Essential Stud UI Pack overview: a Shop frame listing VIP, Teleporter and x2 Speed gamepasses with Robux prices, a Settings panel with music and SFX sliders, a seven-day Daily Rewards grid, a five-segment cash wheel with paid spin buttons, a Time Rewards frame and a Codes redeem box."
+    }
   },
   {
     "slug": "jump-for-template",
     "order": 4,
     "name": "Jump For ___ Template",
+    "kind": "Roblox obby game template",
     "tagline": "This premium Roblox game template gives you a complete, ready to use game structure, consisting of core scripts, a fully built map, and polished UI, all designed for smooth gameplay and strong player retention.",
     "seoTitle": "Jump For ___ Roblox Obby Template · Ready to Publish",
     "seoDescription": "A complete Jump For ___ place file: obby course, claimable base plots, reward screens and modular server-authoritative Luau. Open in Studio, reskin, publish.",
@@ -559,6 +577,10 @@
         "a": "You get instant access to download the template. Open it in Roblox Studio, customise to taste, and you can have it live in minutes."
       }
     ],
-    "customLine": "We can rework the Jump For map, change how rounds and rewards play out, and add gamepasses or developer products on top of the template you already own."
+    "customLine": "We can rework the Jump For map, change how rounds and rewards play out, and add gamepasses or developer products on top of the template you already own.",
+    "ogImage": {
+      "src": "og-jump-for-template",
+      "alt": "The Jump For ___ obby course seen from spawn: green studded terrain and brick towers, a checkered climb wall, a spinning spiked log across the path and karts queued on the ramp below."
+    }
   }
 ]

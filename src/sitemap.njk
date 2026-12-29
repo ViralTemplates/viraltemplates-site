@@ -2,27 +2,20 @@
 permalink: /sitemap.xml
 eleventyExcludeFromCollections: true
 ---
+{#- No <lastmod>: the only date available is the build's, and a date that moves
+    on every deploy teaches Google to ignore it. No <priority>: Google never
+    reads it. The images are listed so they can rank in Google Images. -#}
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{%- set staticPages = [
-  { url: "/", priority: "1.0" },
-  { url: "/templates/", priority: "0.9" },
-  { url: "/custom/", priority: "0.7" },
-  { url: "/contact/", priority: "0.5" },
-  { url: "/terms/", priority: "0.3" }
-] %}
-{%- for p in staticPages %}
-  <url>
-    <loc>{{ site.url }}{{ p.url }}</loc>
-    <lastmod>{{ buildDate }}</lastmod>
-    <priority>{{ p.priority }}</priority>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{%- for url in ["/", "/templates/", "/custom/", "/contact/", "/terms/"] %}
+  <url><loc>{{ site.url }}{{ url }}</loc></url>
 {%- endfor %}
 {%- for p in products %}
   <url>
     <loc>{{ site.url }}/{{ p.slug }}/</loc>
-    <lastmod>{{ buildDate }}</lastmod>
-    <priority>0.8</priority>
+    {%- for i in p.images %}
+    <image:image><image:loc>{{ site.url }}/assets/img/{{ i.src }}.jpg</image:loc></image:image>
+    {%- endfor %}
   </url>
 {%- endfor %}
 </urlset>

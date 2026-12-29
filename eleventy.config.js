@@ -21,7 +21,6 @@ export default function (eleventyConfig) {
 
   // Rebuilt on every push, so the footer year stays current.
   eleventyConfig.addGlobalData("buildYear", () => new Date().getFullYear());
-  eleventyConfig.addGlobalData("buildDate", () => new Date().toISOString());
 
   // 79.99 -> "79.99"; keeps trailing zeros so a price never renders as "$19.9".
   eleventyConfig.addFilter("money", (n) =>
@@ -44,6 +43,51 @@ export default function (eleventyConfig) {
       .sort((a, b) => b.tier - a.tier)
       .slice(0, maximum)
   );
+
+  // The one Product block on a product page. Price and rating must sit in the
+  // SAME object: as two blocks they read as two products, one with no price and
+  // one with no offer, and Google shows stars for neither. Ratings and reviews
+  // are this product's own, and only ones that are visible on the page.
+  eleventyConfig.addFilter("productSchema", (product, site, rating, reviews, canonical) => {
+    const img = (src) => `${site.url}/assets/img/${src}.jpg`;
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": canonical + "#product",
+      name: product.name,
+      description: product.tagline,
+      category: product.kind,
+      sku: product.payhipId || product.slug,
+      brand: { "@type": "Brand", name: site.siteName },
+      image: product.images.map((i) => img(i.src)),
+      offers: {
+        "@type": "Offer",
+        url: canonical,
+        price: product.priceNow,
+        priceCurrency: "USD",
+        itemCondition: "https://schema.org/NewCondition",
+        availability: "https://schema.org/" + (product.status === "live" ? "InStock" : "PreOrder"),
+        seller: { "@type": "Organization", "@id": site.url + "/#organization", name: site.siteName },
+      },
+    };
+    if (rating) {
+      schema.aggregateRating = {
+        "@type": "AggregateRating",
+        ratingValue: rating.averageOutOf5,
+        bestRating: 5,
+        worstRating: 1,
+        ratingCount: rating.ratedCount,
+        reviewCount: rating.reviewCount,
+      };
+      schema.review = reviews.filter((r) => typeof r.score === "number").map((r) => ({
+        "@type": "Review",
+        author: { "@type": "Person", name: r.name },
+        reviewBody: r.text,
+        reviewRating: { "@type": "Rating", ratingValue: r.score, bestRating: 10, worstRating: 1 },
+      }));
+    }
+    return schema;
+  });
 
   // Every product but the one on the page, for "More from the collection".
   eleventyConfig.addFilter("exceptSlug", (products, slug) => products.filter((p) => p.slug !== slug));

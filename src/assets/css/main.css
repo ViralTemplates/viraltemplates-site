@@ -2058,6 +2058,13 @@ html.js .spark__dot::after {
   margin-bottom: var(--s-10);
 }
 
+.pd__kind {
+  margin-bottom: var(--s-2);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--brand-cyan);
+}
+
 .pd__title {
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 900;

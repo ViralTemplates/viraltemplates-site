@@ -72,7 +72,9 @@ const pages = fs
   .readdirSync("_site", { recursive: true })
   .map(String)
   .filter((f) => f.endsWith(".html"))
-  .map((f) => ({ name: f, html: fs.readFileSync("_site/" + f, "utf8") }));
+  .map((f) => ({ name: f, html: fs.readFileSync("_site/" + f, "utf8") }))
+  // Redirect stubs carry no site chrome; check-build.mjs covers them.
+  .filter((p) => !p.html.includes('http-equiv="refresh"'));
 expect(pages.length, 8, "built HTML pages");
 expect(reviews.length, 1, "reviews in reviews.json");
 

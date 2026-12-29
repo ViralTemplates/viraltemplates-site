@@ -37,7 +37,28 @@ const expect = (count, min, label) => {
   return true;
 };
 
+// Redirect stubs are not pages: they are checked here and dropped from the rest.
+const redirects = JSON.parse(fs.readFileSync("src/_data/redirects.json", "utf8"));
+for (const { from, to } of redirects) {
+  const stub = path.join("_site", from, "index.html");
+  const at = pages.indexOf(stub);
+  if (at === -1) { bad("redirect not built: " + from); continue; }
+  pages.splice(at, 1);
+  const html = fs.readFileSync(stub, "utf8");
+  if (!html.includes(`content="0; url=${to}"`) || !html.includes(`rel="canonical" href="https://viraltemplates.co${to}"`)) bad("redirect malformed: " + from);
+  if (!fs.existsSync(path.join("_site", to, "index.html"))) bad(`redirect ${from} points at a page that does not exist: ${to}`);
+}
+
 expect(pages.length, 8, "built HTML pages");
+
+// Every indexable page is in the sitemap, and nothing else is.
+{
+  const sitemap = fs.readFileSync("_site/sitemap.xml", "utf8");
+  const listed = [...sitemap.matchAll(/<loc>https:\/\/viraltemplates\.co(\/[^<]*)<\/loc>/g)].map((m) => m[1]).sort();
+  const built = pages.map((p) => "/" + path.relative("_site", p).split(path.sep).join("/").replace(/index\.html$/, "")).filter((u) => u !== "/404.html").sort();
+  if (!sitemap.startsWith("<?xml")) bad("sitemap.xml does not start with its XML declaration");
+  if (listed.join() !== built.join()) bad(`sitemap lists ${listed.join(" ")}, built pages are ${built.join(" ")}`);
+}
 
 const descriptions = new Map();
 const titles = new Map();
@@ -85,6 +106,7 @@ for (const file of pages.sort()) {
       !fs.existsSync(`_site/assets/img/${og}.jpg`)) {
     bad("og:image or twitter:image wrong or missing, expected " + og);
   }
+  if (html.includes('name="robots" content="noindex"') !== url.includes("404")) bad("noindex belongs on the 404 page and nowhere else");
   if (!html.includes('name="twitter:card" content="summary_large_image"')) {
     bad("twitter card missing");
   }
@@ -100,6 +122,20 @@ for (const file of pages.sort()) {
   }
   console.log("  json-ld " + types.join(", "));
   expect(blocks.length, 1, url + ": JSON-LD blocks");
+
+  // One Product block per product page, holding both the offer and the rating.
+  // Split across two blocks, neither is eligible for stars in search results.
+  const productPage = products.find((p) => p.slug === pageOf(url));
+  if (productPage) {
+    const all = blocks.map(([, b]) => { try { return JSON.parse(b); } catch { return {}; } });
+    const prod = all.filter((j) => j["@type"] === "Product");
+    if (prod.length !== 1) bad(`${prod.length} Product JSON-LD blocks, expected 1`);
+    if (prod[0]?.offers?.price !== productPage.priceNow) bad("Product JSON-LD price does not match products.json");
+    if (Boolean(prod[0]?.aggregateRating) !== html.includes('class="rating buypanel__rating"')) bad("Product JSON-LD rating does not match the stars on the page");
+    const visible = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+    for (const r of prod[0]?.review || []) if (!visible.includes(r.author.name) || !visible.includes(r.reviewBody)) bad("review in JSON-LD but none on the page: " + r.author.name);
+    if (all.some((j) => j["@type"] === "VideoObject" && j.uploadDate && j.duration) !== Boolean(productPage.video)) bad("VideoObject missing, incomplete or unexpected");
+  }
 
   const isProduct = liveSlugs.has(pageOf(url));
   const hasPayhip = html.includes("payhip.com/payhip.js");

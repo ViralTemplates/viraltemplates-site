@@ -4,6 +4,7 @@
     secondary routes. The Payhip wiring lives in buy-button.njk.
     Expects `product`. -#}
 <div class="buypanel">
+  <p class="pd__kind">{{ product.kind }}</p>
   <h1 class="pd__title">{{ product.name }}</h1>
 
   {#- This product's own rating, matching the page's AggregateRating exactly.
