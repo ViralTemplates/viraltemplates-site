@@ -1,25 +1,26 @@
-// Fixed mobile purchase bar. Slides up once the page has scrolled past the
-// product hero, and retracts when you scroll back to it. CSS keeps it out of
-// the layout entirely above 1024px, so this only ever runs on small screens.
+// Fixed purchase bar, on every screen size. It is up whenever no full-size buy
+// button is on screen and away when one is, so the page never shows two. While
+// it is away it is `inert`, so it cannot be reached by keyboard off screen.
 (function () {
   "use strict";
 
   var bar = document.querySelector("[data-buybar]");
-  var anchor = document.querySelector("[data-buybar-anchor]");
-  if (!bar || !anchor) return;
+  var anchors = Array.prototype.slice.call(document.querySelectorAll("[data-buybar-anchor]"));
+  if (!bar || !anchors.length) return;
 
-  if (!("IntersectionObserver" in window)) {
-    bar.classList.add("is-in");
-    return;
+  function set(up) {
+    bar.classList.toggle("is-in", up);
+    bar.toggleAttribute("inert", !up);
   }
 
-  new IntersectionObserver(
-    function (entries) {
-      entries.forEach(function (entry) {
-        // Visible once the anchor (the buy panel in the page flow) is gone.
-        bar.classList.toggle("is-in", !entry.isIntersecting);
-      });
-    },
-    { rootMargin: "0px 0px -40% 0px" }
-  ).observe(anchor);
+  if (!("IntersectionObserver" in window)) return set(true);
+
+  var visible = new Set();
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) visible.add(entry.target); else visible.delete(entry.target);
+    });
+    set(visible.size === 0);
+  });
+  anchors.forEach(function (a) { observer.observe(a); });
 })();

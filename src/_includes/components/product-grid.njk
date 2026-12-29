@@ -1,6 +1,6 @@
 {#- The product grid, with its empty state. Expects `gridProducts`. -#}
 {%- if gridProducts | length %}
-<div class="pgrid">
+<div class="pgrid evengrid">
   {%- for product in gridProducts %}
   {% set priority = loop.first %}
   {% include "components/product-card.njk" %}

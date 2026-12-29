@@ -1,7 +1,7 @@
 // Moves the source screenshots into src/assets/img as an optimised JPG fallback
 // plus a WebP primary. Run once via `npm run images`; outputs are committed.
 import sharp from "sharp";
-import { existsSync, mkdirSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 
 const SRC = "_source-images";
@@ -55,17 +55,18 @@ function split(pad, before, after) {
   return [Math.floor(pad / 2), Math.ceil(pad / 2)];
 }
 
-async function fillToStage(src) {
+async function fillToStage(src, { inset = FRAME_INSET, out = FILL_OUT } = {}) {
   const meta = await sharp(src).metadata();
-  const w = meta.width - 2 * FRAME_INSET;
-  const h = meta.height - 2 * FRAME_INSET;
+  const w = meta.width - 2 * inset;
+  const h = meta.height - 2 * inset;
+  const ratio = out.width / out.height;
   const inner = await sharp(src)
-    .extract({ left: FRAME_INSET, top: FRAME_INSET, width: w, height: h })
+    .extract({ left: inset, top: inset, width: w, height: h })
     .removeAlpha().png().toBuffer();
 
   // Extension needed on each axis to reach 16:9 (one of them is zero).
-  const padX = Math.max(0, Math.round((h * 16) / 9) - w);
-  const padY = Math.max(0, Math.round((w * 9) / 16) - h);
+  const padX = Math.max(0, Math.round(h * ratio) - w);
+  const padY = Math.max(0, Math.round(w / ratio) - h);
   const raw = await sharp(inner).raw().toBuffer();
   const [left, right] = padX
     ? split(padX, edgeDetail(raw, w, h, "x", false), edgeDetail(raw, w, h, "x", true))
@@ -102,7 +103,7 @@ async function fillToStage(src) {
     .composite([{ input: feathered, left: ext.left, top: ext.top }])
     .png().toBuffer();
   return {
-    img: sharp(composed).resize(FILL_OUT.width, FILL_OUT.height),
+    img: sharp(composed).resize(out.width, out.height),
     note: `${meta.width}x${meta.height} -> trim ${w}x${h} -> fill ${W}x${H}, extend L${left} R${right} T${top} B${bottom}`,
   };
 }
@@ -144,6 +145,19 @@ for (const [name, spec] of Object.entries(SHOTS)) {
   console.log(`${src} -> ${base}.{jpg,webp} (${note})`);
 }
 
+// Smaller copies of every gallery image, so a page never downloads a 1920px
+// file to fill a 70px thumbnail or a card: -thumb (320w) and -md (1120w).
+{
+  const products = JSON.parse(readFileSync("src/_data/products.json", "utf8"));
+  const bases = products.flatMap((p) => p.images.map((i) => i.src));
+  await Promise.all(bases.map(async (base) => {
+    const full = sharp(path.join(OUT, `${base}.jpg`));
+    await full.clone().resize(320, 180, { fit: "cover" }).webp({ quality: 74, effort: 6 }).toFile(path.join(OUT, `${base}-thumb.webp`));
+    await full.clone().resize(1120, 630, { fit: "cover" }).webp({ quality: 80, effort: 6 }).toFile(path.join(OUT, `${base}-md.webp`));
+  }));
+  console.log(`${bases.length} gallery images -> -thumb.webp (320w), -md.webp (1120w)`);
+}
+
 // Bundle strip thumbnail (site.json "bundle"): the 512px square master goes
 // out at 192x192, which is 2x the 96px frame it renders in, so nothing crops.
 {
@@ -159,6 +173,14 @@ for (const [name, spec] of Object.entries(SHOTS)) {
 // Open Graph card: already 1200x630, just re-encode to trim weight.
 await sharp(path.join(SRC, "MainLogo.jpg")).jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(OUT, "og-default.jpg"));
 console.log("MainLogo.jpg -> og-default.jpg");
+
+// Per-product link preview (products.json ogImage): the 16:9 cover widened to
+// the 1200x630 card shape rather than cropped, so its banner stays whole.
+{
+  const { img } = await fillToStage(path.join(SRC, "StudUiV2Main.png"), { inset: 0, out: { width: 1200, height: 630 } });
+  await img.jpeg({ quality: 86, mozjpeg: true }).toFile(path.join(OUT, "og-essential-stud-ui-v2.jpg"));
+  console.log("StudUiV2Main.png -> og-essential-stud-ui-v2.jpg (1200x630)");
+}
 
 // Wordmark: transparent PNG, keep alpha. Header/footer use the small one.
 await sharp(path.join(SRC, "MainVTLogo.png")).png({ compressionLevel: 9, palette: true }).toFile(path.join(OUT, "vt-logo.png"));

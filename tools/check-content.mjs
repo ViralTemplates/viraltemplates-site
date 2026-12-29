@@ -174,10 +174,14 @@ for (const product of products) {
   const aggCount = (page.html.match(AGG_COUNT_RE) || [])[1];
   if (!own) {
     if (fills.length) bad(name + ": renders stars but has no reviews of its own");
-    if (bodies) bad(name + ": renders " + bodies + " review bodies but has none of its own");
+    // Only a named earlier version's reviews may appear, each card labelled.
+    const previous = product.previousReviews;
+    const labelled = previous ? page.html.split(`(${previous.label})</span>`).length - 1 : 0;
+    if (bodies !== (previous ? previous.names.length : 0)) bad(name + ": renders " + bodies + " review bodies but has none of its own");
+    if (previous && (labelled !== bodies || !page.html.includes(`What buyers said about ${previous.label}`))) bad(name + ": " + labelled + " of " + bodies + " earlier-version reviews are labelled " + previous.label);
     if (agg) bad(name + ": emits an AggregateRating with no reviews of its own");
     if (page.html.includes("Reviews from people who bought this")) bad(name + ": reviews heading rendered with nothing to show");
-    if (!fills.length && !bodies && !agg) ok(name + ": no own reviews, so no stars, no bodies, no AggregateRating, no heading");
+    if (!fills.length && !agg) ok(name + ": no own reviews, so no stars and no AggregateRating" + (bodies ? "; " + bodies + " reviews labelled " + previous.label : ""));
     continue;
   }
   if (!expect(fills.length, 1, name + ": star ratings")) continue;
@@ -510,12 +514,8 @@ function gradientClipOffenders(sheet, sourceLabel) {
   }
   return offenders;
 }
-const inlineCss = slice(layout, "<style>", "</style>", {
-  min: 400, max: 8000, label: "inline critical CSS",
-});
 const clipOffenders = [
   ...gradientClipOffenders(css, "main.css"),
-  ...gradientClipOffenders(inlineCss, "inline critical CSS"),
 ];
 if (clipOffenders.length) {
   for (const o of clipOffenders) {
@@ -663,8 +663,8 @@ if (expect(bgChecked, BG_LAYERS.length, "background layer rules inspected") && b
 
 console.log("\nFONTS");
 // JetBrains Mono is gone for good; Montserrat 900 is prices and nothing else.
-if (/JetBrains|font-mono/.test(css) || /JetBrains/.test(inlineCss)) bad("JetBrains Mono still referenced");
-else ok("no JetBrains Mono reference in main.css or the inline critical CSS");
+if (/JetBrains|font-mono/.test(css)) bad("JetBrains Mono still referenced");
+else ok("no JetBrains Mono reference in main.css");
 if (!fs.existsSync("src/assets/fonts/Montserrat-Black.woff2")) bad("Montserrat-Black.woff2 missing");
 if (fs.existsSync("src/assets/fonts/JetBrainsMono-Variable.woff2")) bad("JetBrainsMono woff2 still shipped");
 const PRICE_SELECTORS = [".price__now", ".price__was", ".buypanel__price", ".pcard__price b", ".buybar__price", ".bundle__price"];
@@ -700,11 +700,7 @@ for (const page of pages) {
 ok(`stylesheets referenced site-wide: ${[...sheets].join(", ") || "none"}`);
 if (sheets.size !== 1) bad("expected exactly one stylesheet");
 ok(`main.css is ${(fs.statSync("_site/assets/css/main.css").size / 1024).toFixed(1)} KB`);
-if (inlineCss) {
-  const bytes = Buffer.byteLength(inlineCss);
-  ok(`inline critical CSS is ${(bytes / 1024).toFixed(2)} KB`);
-  if (bytes > 4096) bad("inline critical CSS over 4KB");
-}
+if (/<style\b/.test(layout)) bad("base.njk has an inline <style>: a second copy of the styles drifts from main.css");
 
 // --- contrast --------------------------------------------------------------
 

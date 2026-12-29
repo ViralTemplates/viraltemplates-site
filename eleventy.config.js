@@ -45,6 +45,28 @@ export default function (eleventyConfig) {
       .slice(0, maximum)
   );
 
+  // Every product but the one on the page, for "More from the collection".
+  eleventyConfig.addFilter("exceptSlug", (products, slug) => products.filter((p) => p.slug !== slug));
+
+  // "Shop: game passes, ..." -> its label and the rest, so an includes list can
+  // be scanned by label. An item with no label comes back whole.
+  eleventyConfig.addFilter("labelled", (item) => {
+    const at = item.indexOf(": ");
+    return at > 0 && at < 40 ? { label: item.slice(0, at), text: item.slice(at) } : { text: item };
+  });
+
+  // Reviews of an earlier version, named in products.json previousReviews and
+  // always rendered under that version's label. They never feed ratingFor, so
+  // the newer product shows no stars and emits no AggregateRating from them.
+  eleventyConfig.addFilter("previousReviewsFor", (reviews, previous) => {
+    if (!previous) return [];
+    return previous.names.map((name) => {
+      const found = reviews.find((r) => r.product === previous.slug && r.name === name);
+      if (!found) throw new Error(`previousReviews: no ${previous.slug} review by ${name}`);
+      return found;
+    });
+  });
+
   // Per-product rating for a product page's AggregateRating and its visible
   // stars. Null when the product has no reviews, so no rating is emitted.
   eleventyConfig.addFilter("ratingFor", (reviews, slug) => {

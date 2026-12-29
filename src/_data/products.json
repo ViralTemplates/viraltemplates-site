@@ -7,7 +7,30 @@
     "seoTitle": "Roblox Stud UI Pack V2: 25 Scripted Frames + HUD",
     "seoDescription": "25 scripted frames and a full HUD for Roblox: shop, lucky blocks, trading, daily rewards, rebirth, player bases, live events and a 21-command admin panel.",
     "priceNow": 24.99,
-    "priceWas": 99.99,
+    "priceWas": null,
+    "priceRobux": 6555,
+    "compareTo": {
+      "slug": "essential-stud-ui",
+      "label": "V1",
+      "frames": 11,
+      "ownLabel": "V2",
+      "ownFrames": 25
+    },
+    "previousReviews": {
+      "slug": "essential-stud-ui",
+      "label": "V1",
+      "names": [
+        "Vantix",
+        "BUILDER WATERMELON // BIO",
+        "Moheymin",
+        "ryan",
+        "sooouupp"
+      ]
+    },
+    "ogImage": {
+      "src": "og-essential-stud-ui-v2",
+      "alt": "Essential UI Pack V2 cover: the Shop, Index, Trade, Daily Rewards and spin wheel frames above a banner reading 25 Frames, Full HUD, Fully Scripted."
+    },
     "payhipId": "mt2R8",
     "status": "live",
     "badge": {
@@ -16,6 +39,7 @@
     },
     "licensesRemaining": null,
     "video": "Q0ad7-PRBrE",
+    "videoPoster": "essential-stud-ui-v2-7",
     "demoUrl": "https://www.roblox.com/games/124707367824262/Essential-STUD-UI-Pack",
     "shipCta": "Stop rebuilding the basics. Get a production-ready asset pack and focus on what makes your game stand out.",
     "images": [
@@ -478,11 +502,8 @@
     "priceWas": 199.99,
     "payhipId": "S7HMp",
     "status": "live",
-    "badge": {
-      "label": "Low Stock",
-      "tone": "orange"
-    },
-    "licensesRemaining": 5,
+    "badge": null,
+    "licensesRemaining": null,
     "video": null,
     "shipCta": "Stop rebuilding the basics. Get a production-ready template and focus on what makes your game stand out.",
     "images": [

@@ -1,62 +1,82 @@
-{#- Sticky purchase panel for the product page. The Payhip wiring lives in
-    buy-button.njk and is untouched. Expects `product`. -#}
+{#- The buy box beside the gallery: name, rating, price, one line on what it is,
+    then the buttons, in that order, so the whole decision fits on the first
+    screen. One dominant button; Robux, Crypto and the demo sit under it as
+    secondary routes. The Payhip wiring lives in buy-button.njk.
+    Expects `product`. -#}
 <div class="buypanel">
-  <p class="whypay buypanel__why">Why pay <s>${{ product.priceWas | money }}</s>?</p>
-  <p class="buypanel__price">${{ product.priceNow | money }}<span class="cur">USD</span></p>
-
-  <div class="buypanel__meta">
-    <span class="badge-sale">{{ product.priceNow | percentOff(product.priceWas) }}% off</span>
-  </div>
-
-  {% include "components/licence-note.njk" %}
+  <h1 class="pd__title">{{ product.name }}</h1>
 
   {#- This product's own rating, matching the page's AggregateRating exactly.
-      A product with no reviews shows nothing here and emits no rating. -#}
+      A product with no reviews shows no stars and emits no rating; one that
+      borrows an earlier version's reviews links to them by that name. -#}
   {%- set productRating = reviews | ratingFor(product.slug) %}
   {%- if productRating %}
-  <div class="rating" style="margin-top: var(--s-5)">
+  <a class="rating buypanel__rating" href="#product-reviews">
     {% set fillPercent = productRating.fillPercent %}
     {% include "components/stars.njk" %}
     <span class="rating__num"><span class="num">{{ productRating.averageOutOf5 }}</span> out of 5 from <span class="num">{{ productRating.ratedCount }}</span> rated reviews</span>
+  </a>
+  {%- elif product.previousReviews %}
+  <a class="buypanel__rating rating__num" href="#previous-reviews">See what buyers said about {{ product.previousReviews.label }}</a>
+  {%- endif %}
+
+  {#- A was-price is shown only when the product carries one. A product that
+      never sold higher sets priceWas to null and uses compareTo instead: a
+      factual line against another product, whose price is read from its entry. -#}
+  {%- if product.priceWas %}
+  <p class="whypay buypanel__why">Why pay <s>${{ product.priceWas | money }}</s>?</p>
+  {%- endif %}
+  <div class="buypanel__pricerow">
+    <p class="buypanel__price">${{ product.priceNow | money }}<span class="cur">USD</span></p>
+    {%- if product.priceWas %}
+    <span class="badge-sale">{{ product.priceNow | percentOff(product.priceWas) }}% off</span>
+    {%- endif %}
+  </div>
+  {%- if product.priceRobux %}
+  <p class="buypanel__robux">or {{ product.priceRobux.toLocaleString("en-US") }} Robux + tax</p>
+  {%- endif %}
+
+  {% include "components/licence-note.njk" %}
+
+  <p class="pd__lead">{{ product.tagline }}</p>
+
+  {%- if product.compareTo %}
+  {%- set other = products | findBySlug(product.compareTo.slug) %}
+  <p class="buypanel__compare">
+    {{ product.compareTo.label }}: {{ product.compareTo.frames }} frames, ${{ other.priceNow | money }}.<br>
+    {{ product.compareTo.ownLabel }}: {{ product.compareTo.ownFrames }} frames, ${{ product.priceNow | money }}.
+  </p>
+  {%- endif %}
+
+  <div class="buypanel__cta" data-buybar-anchor>
+    {% set block = true %}
+    {% set size = "lg" %}
+    {% include "components/buy-button.njk" %}
+  </div>
+  {#- Robux and Crypto sales go through the Discord, so they are offered
+      only once the product is actually on sale. -#}
+  {%- if product.status == "live" %}
+  <div class="buypanel__alt">
+    <a class="btn btn--robux" href="{{ site.discord }}" rel="noopener" target="_blank">Buy with Robux</a>
+    <a class="btn btn--crypto" href="{{ site.discord }}" rel="noopener" target="_blank">Buy with Crypto</a>
+  </div>
+  {%- endif %}
+  {%- if product.demoUrl %}
+  <div class="buypanel__demo">
+    {% set demoBlock = true %}
+    {% include "components/demo-button.njk" %}
   </div>
   {%- endif %}
 
-  <div class="buypanel__cta">
-    {% set block = true %}
-    {% include "components/buy-button.njk" %}
-    {#- Robux and Crypto sales go through the Discord, so they are offered
-        only once the product is actually on sale. -#}
-    {%- if product.status == "live" %}
-    <div class="buypanel__alt">
-      <a class="btn btn--robux btn--block" href="{{ site.discord }}" rel="noopener" target="_blank">Buy with Robux</a>
-      <a class="btn btn--crypto btn--block" href="{{ site.discord }}" rel="noopener" target="_blank">Buy with Crypto</a>
-    </div>
-    {%- endif %}
-    {%- if product.demoUrl %}
-    <div class="buypanel__alt">
-      {% set demoBlock = true %}
-      {% include "components/demo-button.njk" %}
-    </div>
-    {%- endif %}
-  </div>
-
   <ul class="buypanel__list">
-    {%- for feature in product.features %}
+    {%- for tick in ["Instant download", "One-off payment", "24/7 support", "Ready to publish"] %}
     <li>
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M3 8.5l3.5 3.5L13 5"/>
       </svg>
-      {{ feature.title }}
+      {{ tick }}
     </li>
     {%- endfor %}
-    <li>
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M3 8.5l3.5 3.5L13 5"/>
-      </svg>
-      One-off payment, instant download
-    </li>
   </ul>
-
 </div>

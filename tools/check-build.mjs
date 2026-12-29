@@ -78,8 +78,12 @@ for (const file of pages.sort()) {
   if (!html.includes('<link rel="canonical" href="https://viraltemplates.co')) {
     bad("no canonical");
   }
-  if (!html.includes('og:image" content="https://viraltemplates.co/assets/img/og-default.jpg')) {
-    bad("og:image wrong or missing");
+  // The logo card, unless the product names its own; the file must exist.
+  const og = products.find((p) => p.slug === pageOf(url))?.ogImage?.src || "og-default";
+  if (!html.includes(`og:image" content="https://viraltemplates.co/assets/img/${og}.jpg"`) ||
+      !html.includes(`twitter:image" content="https://viraltemplates.co/assets/img/${og}.jpg"`) ||
+      !fs.existsSync(`_site/assets/img/${og}.jpg`)) {
+    bad("og:image or twitter:image wrong or missing, expected " + og);
   }
   if (!html.includes('name="twitter:card" content="summary_large_image"')) {
     bad("twitter card missing");
@@ -127,18 +131,36 @@ for (const file of pages.sort()) {
   }
   if (html.includes("payhip.com/b/")) bad("direct payhip.com/b/ link still present");
 
-  // Video-bearing product pages carry exactly one iframe, on the
-  // youtube-nocookie host, lazy and titled. Every other page carries none.
-  const iframes = [...html.matchAll(/<iframe\b[^>]*>/g)].map((m) => m[0]);
-  const expectsVideo = videoSlugs.has(pageOf(url));
-  if (iframes.length !== (expectsVideo ? 1 : 0)) {
-    bad(`${iframes.length} iframe(s), expected ${expectsVideo ? 1 : 0}`);
+  // The stylesheet must block first paint. Loading it any other way (preload +
+  // onload, media swap, after the body) shows every page unstyled for a moment.
+  const head = html.slice(0, html.indexOf("</head>"));
+  const sheets = [...head.matchAll(/<link\b[^>]*main\.css[^>]*>/g)].map((m) => m[0]);
+  if (sheets.length !== 1 || !/\srel="stylesheet"/.test(sheets[0]) || /\s(onload|media)=/.test(sheets[0])) {
+    bad("main.css is not one plain blocking stylesheet in <head>: page will flash unstyled");
   }
-  for (const tag of iframes) {
-    if (!tag.includes('src="https://www.youtube-nocookie.com/embed/')) bad("iframe not on youtube-nocookie: " + tag.slice(0, 90));
-    if (!/\sloading="lazy"/.test(tag)) bad("iframe not lazy: " + tag.slice(0, 90));
-    if (!/\stitle="[^"]+"/.test(tag)) bad("iframe without title: " + tag.slice(0, 90));
-    if (!/\swidth=/.test(tag) || !/\sheight=/.test(tag)) bad("iframe without width/height: " + tag.slice(0, 90));
+
+  // No page ships an iframe: a product video is a poster that links to YouTube
+  // and is swapped for a youtube-nocookie player on click.
+  const iframes = [...html.matchAll(/<iframe\b[^>]*>/g)];
+  if (iframes.length) bad(`${iframes.length} iframe(s) in the HTML, expected none until the visitor plays the video`);
+  const owner = products.find((p) => p.slug === pageOf(url));
+  const posters = [...html.matchAll(/<a\b[^>]*data-video-id="([^"]*)"[^>]*>/g)];
+  if (posters.length !== (videoSlugs.has(pageOf(url)) ? 1 : 0)) {
+    bad(`${posters.length} video poster(s), expected ${videoSlugs.has(pageOf(url)) ? 1 : 0}`);
+  }
+  for (const [tag, id] of posters) {
+    if (id !== owner.video || !tag.includes(`href="https://www.youtube.com/watch?v=${owner.video}"`)) bad("video poster does not match products.json: " + tag.slice(0, 120));
+    if (!/data-video-title="[^"]+"/.test(tag)) bad("video poster without a title");
+  }
+
+  // A product page opens on its cover image, never on the video, and every
+  // slide has a thumbnail.
+  if (owner) {
+    const slideTags = [...html.matchAll(/<div class="ffcar__slide"[^>]*>/g)].map((m) => m[0]);
+    if (!slideTags.length || /data-video/.test(slideTags[0]) || !/data-active="true"/.test(slideTags[0])) bad("gallery does not open on the cover image");
+    const want = owner.images.length + (owner.video ? 1 : 0);
+    const thumbCount = html.split("data-thumb ").length - 1;
+    if (slideTags.length !== want || (want > 1 && thumbCount !== want)) bad(`gallery has ${slideTags.length} slides and ${thumbCount} thumbnails, expected ${want}`);
   }
 
   // A page with no images passes the attribute loop trivially, so the count is

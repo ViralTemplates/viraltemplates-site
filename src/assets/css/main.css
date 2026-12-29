@@ -551,6 +551,55 @@ main,
   );
 }
 
+/* The one card grid, used by product cards, reviews and includes alike. Three
+   to a row, and a last row that would leave a hole is widened to fill it: two
+   left over share the row, and one left over borrows the row above to make two
+   rows of two. Every count therefore comes out symmetrical (4 is 2 + 2, 5 is
+   3 + 2, 7 is 3 + 2 + 2). */
+.evengrid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--s-5);
+}
+
+.evengrid > * {
+  grid-column: span 2;
+}
+
+@media (min-width: 981px) {
+  .evengrid > :nth-child(3n + 1):nth-last-child(2),
+  .evengrid > :nth-child(3n + 1):nth-last-child(2) ~ *,
+  .evengrid > :nth-child(3n + 1):nth-last-child(4),
+  .evengrid > :nth-child(3n + 1):nth-last-child(4) ~ * {
+    grid-column: span 3;
+  }
+
+  .evengrid > :only-child {
+    grid-column: 2 / span 4;
+  }
+}
+
+@media (max-width: 980px) {
+  .evengrid > :nth-child(n) {
+    grid-column: span 3;
+  }
+
+  .evengrid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 680px) {
+  .evengrid > :nth-child(n) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* In-page links land below the sticky header, not under it. */
+[id] {
+  scroll-margin-top: 110px;
+}
+
 .stack-4 > * + * {
   margin-top: var(--s-4);
 }
@@ -1383,14 +1432,8 @@ main,
    12. Product cards
    -------------------------------------------------------------------------- */
 
-.pgrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: var(--s-5);
-  justify-content: center;
-}
-
 .pcard {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   background-color: var(--surface);
@@ -1435,7 +1478,7 @@ main,
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to bottom, transparent 70%, var(--surface));
+  background: linear-gradient(to bottom, transparent 90%, var(--surface));
 }
 
 .pcard__badge {
@@ -1571,11 +1614,38 @@ main,
   color: var(--text-muted);
 }
 
-/* Pinned to the bottom so buttons line up across rows of unequal text. It is
-   a span styled as the primary button: the whole card is already the link. */
-.pcard__action {
+/* Pinned to the bottom so prices and buttons line up across rows of unequal
+   text. The action is a span styled as the primary button: the whole card is
+   already the link. In a wide card the two share one row. */
+.pcard__foot {
+  display: grid;
+  gap: var(--s-3);
   margin-top: auto;
+}
+
+.pcard__action {
   width: 100%;
+}
+
+@container (min-width: 460px) {
+  .pcard__body {
+    padding: var(--s-6);
+  }
+
+  .pcard__name {
+    font-size: var(--fs-sect);
+  }
+
+  .pcard__foot {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    margin-top: auto;
+    padding-top: var(--s-2);
+  }
+
+  .pcard__price b {
+    font-size: 26px;
+  }
 }
 
 .pcard:hover .pcard__action::after {
@@ -1681,33 +1751,6 @@ main,
 /* --------------------------------------------------------------------------
    14. Review cards
    -------------------------------------------------------------------------- */
-
-.reviews-grid {
-  display: grid;
-  gap: var(--s-4);
-  justify-content: center;
-}
-
-.reviews-grid--2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-.reviews-grid--3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (max-width: 980px) {
-  .reviews-grid--3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 700px) {
-  .reviews-grid--2,
-  .reviews-grid--3 {
-    grid-template-columns: 1fr;
-  }
-}
 
 .review {
   display: grid;
@@ -1988,40 +2031,47 @@ html.js .spark__dot::after {
    17. Product page — two columns
    -------------------------------------------------------------------------- */
 
-.pd {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 356px;
-  gap: 44px;
-  align-items: start;
-  margin-top: var(--s-16);
+.pd__section {
+  padding-block: var(--s-10) var(--s-16);
 }
 
-.pd__hero {
+.pd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 408px;
+  grid-template-rows: auto 1fr;
+  gap: var(--s-5) var(--s-8);
+}
+
+.pd > .buypanel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  position: sticky;
+  top: 100px;
+}
+
+.pd__block {
+  margin-top: var(--s-20);
+}
+
+.pd__block .section-head {
   margin-bottom: var(--s-10);
 }
 
-.pd__hero .ffcar {
-  margin-top: var(--s-10);
-}
-
 .pd__title {
-  font-size: clamp(30px, 4.4vw, 46px);
+  font-size: clamp(26px, 3vw, 34px);
   font-weight: 900;
-  letter-spacing: -0.8px;
-  line-height: 1.12;
+  letter-spacing: -0.6px;
+  line-height: 1.14;
   text-wrap: balance;
 }
 
 .pd__lead {
-  margin-top: var(--s-5);
-  font-size: 16.5px;
-  line-height: 1.7;
+  margin-top: var(--s-4);
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--text-muted);
-  max-width: 62ch;
-}
-
-.pd__demo {
-  margin-top: var(--s-5);
+  text-wrap: pretty;
 }
 
 .pd__crumbs {
@@ -2038,11 +2088,10 @@ html.js .spark__dot::after {
   color: var(--brand-cyan);
 }
 
-/* --- Carousel --- */
+/* --- Gallery --- */
 
 .ffcar {
-  position: relative;
-  margin-top: var(--s-8);
+  min-width: 0;
 }
 
 .ffcar__stage {
@@ -2073,8 +2122,82 @@ html.js .spark__dot::after {
   object-fit: cover;
 }
 
-/* Lite video slide: the product's own poster and a real play button. The
-   iframe is only injected on click, so nothing from YouTube loads on render. */
+.ffcar__zoom {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: zoom-in;
+}
+
+/* The video slide: a poster with a play button. The iframe is only injected
+   on click, so nothing from YouTube loads on render. */
+.ffcar__play {
+  position: absolute;
+  inset: 0;
+  color: #ffffff;
+}
+
+.ffcar__play[hidden],
+.ffcar__watch[hidden] {
+  display: none;
+}
+
+.ffcar__playicon,
+.ffcar__thumbplay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(4, 6, 15, 0.35);
+}
+
+.ffcar__playicon svg {
+  width: 76px;
+  height: 76px;
+  padding: 18px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  box-shadow: 0 0 0 6px rgba(255, 255, 255, 0.16);
+  transition: transform var(--t-hover) var(--ez);
+}
+
+.ffcar__play:hover .ffcar__playicon svg {
+  transform: scale(1.06);
+}
+
+.ffcar__thumbplay svg {
+  width: 22px;
+  height: 22px;
+  color: #ffffff;
+}
+
+.ffcar__watch {
+  position: absolute;
+  right: var(--s-3);
+  bottom: var(--s-3);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 44px;
+  padding: 0 var(--s-5) 0 var(--s-4);
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: rgba(7, 11, 24, 0.9);
+  color: var(--text);
+  font: 700 var(--fs-meta) / 1 var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--t-hover) var(--ez);
+}
+
+.ffcar__watch:hover {
+  background: var(--brand-blue);
+}
+
+.ffcar__watch svg {
+  width: 18px;
+  height: 18px;
+}
 
 .ffcar__slide iframe {
   position: absolute;
@@ -2121,6 +2244,11 @@ html.js .spark__dot::after {
   stroke: currentColor;
 }
 
+/* The player has its own controls; the thumbnails still move on from it. */
+.ffcar:has(iframe) .ffcar__arrow {
+  display: none;
+}
+
 .ffcar__arrow--prev {
   left: var(--s-3);
 }
@@ -2129,76 +2257,117 @@ html.js .spark__dot::after {
   right: var(--s-3);
 }
 
-.ffcar__dots {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--s-2);
-  margin-top: var(--s-4);
-}
-
-.ffcar__dot {
-  width: 8px;
-  height: 8px;
-  padding: 0;
-  border: 0;
-  border-radius: 999px;
-  background: var(--border-strong);
-  cursor: pointer;
-  transition: width var(--t-ui) var(--ez),
-    background-color var(--t-ui) var(--ez);
-}
-
-/* The 44px touch target sits around the 8px dot rather than inflating it. */
-.ffcar__dot::before {
-  content: "";
-  position: absolute;
-  width: 44px;
-  height: 44px;
-  transform: translate(-50%, -50%);
-  left: 50%;
-  top: 50%;
-}
-
-.ffcar__dot {
+/* Every slide has a thumbnail in view on a desktop. On a phone the strip
+   scrolls sideways, with the next one always cut by the edge as a cue. */
+.ffcar__thumbs {
   position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(66px, 1fr);
+  gap: var(--s-2);
+  margin-top: var(--s-2);
+  padding-block: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
 
-.ffcar__dot[aria-selected="true"] {
-  width: 22px;
-  background: linear-gradient(90deg, var(--brand-blue), var(--brand-cyan));
-}
-
-.ffcar__caption {
-  margin-top: var(--s-4);
-  color: var(--text-muted);
-  font-size: var(--fs-meta);
-  text-wrap: pretty;
-}
-
-/* One image: no arrows, no dots, no dead controls. */
-.ffcar-single .ffcar__arrow,
-.ffcar-single .ffcar__dots {
+.ffcar__thumbs::-webkit-scrollbar {
   display: none;
 }
 
-.ffcar-single .ffcar__slide {
+.ffcar__thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  min-height: 40px;
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--surface-raised);
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--t-hover) var(--ez);
+}
+
+.ffcar__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: opacity var(--t-hover) var(--ez);
+}
+
+.ffcar__thumb:hover {
+  border-color: var(--border-strong);
+}
+
+.ffcar__thumb[aria-selected="true"] {
+  border-color: var(--brand-cyan);
+}
+
+.ffcar__thumb:hover img,
+.ffcar__thumb[aria-selected="true"] img {
   opacity: 1;
+}
+
+/* Full-size screenshot. */
+.zoombox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--s-6);
+  border: 0;
+  background: rgba(4, 6, 15, 0.94);
+  cursor: zoom-out;
+}
+
+.zoombox img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.zoombox__close {
+  position: absolute;
+  top: var(--s-4);
+  right: var(--s-4);
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: var(--surface-raised);
+  color: var(--text);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
 }
 
 /* --- Feature groups --- */
 
-.fgroups {
-  margin-top: var(--s-12);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--s-4);
-  justify-content: center;
+.pd__ship {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-/* An odd last group spans both columns rather than leaving a hole. */
-.fgroup:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+.pd__shiptitle {
+  font-size: var(--fs-sect);
+  font-weight: 800;
+  letter-spacing: -0.3px;
+}
+
+/* Fills the height left beside the buy box, so both columns end level. */
+.pd__features {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin-top: var(--s-3);
+}
+
+.pd__features > div {
+  padding: var(--s-4) var(--s-5);
 }
 
 .fgroup {
@@ -2225,9 +2394,19 @@ html.js .spark__dot::after {
 
 .fgroup__title {
   font-family: var(--font-sans);
-  font-size: 11px;
+  font-size: 17px;
   font-weight: 700;
-  color: var(--brand-cyan);
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.fgroup__title + .fgroup__body {
+  margin-top: var(--s-2);
+}
+
+.fgroup__items b {
+  color: var(--text);
+  font-weight: 600;
 }
 
 .fgroup__items li {
@@ -2262,17 +2441,10 @@ html.js .spark__dot::after {
   text-wrap: pretty;
 }
 
-@media (max-width: 620px) {
-  .fgroups {
-    grid-template-columns: 1fr;
-  }
-}
-
-/* --- Sticky buy panel --- */
+/* --- Buy box --- */
 
 .buypanel {
-  position: sticky;
-  top: 100px;
+  min-width: 0;
   padding: var(--s-6);
   background-color: var(--surface);
   background-image: var(--panel);
@@ -2292,36 +2464,82 @@ html.js .spark__dot::after {
 }
 
 .buypanel__why {
-  font-size: 16px;
-  margin-bottom: var(--s-1);
+  margin-top: var(--s-4);
 }
 
-.buypanel__meta {
-  margin-top: var(--s-3);
+.buypanel__pricerow {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--s-2);
   align-items: center;
+  gap: var(--s-2) var(--s-3);
+  margin-top: var(--s-4);
+}
+
+.buypanel__why + .buypanel__pricerow {
+  margin-top: var(--s-1);
+}
+
+.buypanel__rating {
+  margin-top: var(--s-3);
+  text-decoration: none;
+}
+
+a.buypanel__rating:hover .rating__num,
+a.buypanel__rating:hover {
+  color: var(--text);
+}
+
+.buypanel__rating.rating__num {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.buypanel__robux,
+.buypanel__compare {
+  margin-top: var(--s-2);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.buypanel__compare {
+  margin-top: var(--s-3);
+  color: var(--text);
 }
 
 .buypanel__cta {
-  margin-top: var(--s-6);
+  margin-top: var(--s-5);
 }
 
 .buypanel__alt {
   display: grid;
+  /* Side by side, or stacked where half a row cannot hold the label. */
+  grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
   gap: 10px;
   margin-top: 10px;
 }
 
+.buypanel__alt .btn {
+  padding-inline: var(--s-2);
+  white-space: nowrap;
+}
+
+.buypanel__demo {
+  margin-top: 10px;
+}
+
 .buypanel__list {
-  margin-top: var(--s-6);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+  padding-top: var(--s-5);
   border-top: 1px solid var(--line-soft);
 }
 
 .buypanel__list li {
-  padding: var(--s-3) 0;
-  border-bottom: 1px solid var(--line-soft);
   color: var(--text-muted);
   font-size: var(--fs-meta);
   display: flex;
@@ -2346,7 +2564,7 @@ html.js .spark__dot::after {
 
 /* --- Bundle strip (site.json "bundle") --- */
 
-/* First row of the .pd grid, spanning both columns. Attention comes from the
+/* Full-width strip under the gallery and buy box. Attention comes from the
    border and shadow breathing between two cyan alphas: nothing translates,
    nothing changes opacity, no text animates, so WCAG 2.3.1 is not in play. */
 @keyframes bundle-breathe {
@@ -2361,7 +2579,7 @@ html.js .spark__dot::after {
 }
 
 .bundle {
-  grid-column: 1 / -1;
+  margin-top: var(--s-10);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -2445,57 +2663,117 @@ html.js .spark__dot::after {
   }
 }
 
-/* --- Mobile buy bar --- */
+/* --- Buy bar --- */
 
 .buybar {
-  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  padding: var(--s-3) 0;
+  padding-bottom: calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+  background: rgba(7, 11, 24, 0.92);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+  border-top: 1px solid var(--border);
+  transform: translateY(115%);
+  transition: transform var(--t-ui) var(--ez);
+}
+
+.buybar.is-in {
+  transform: translateY(0);
+}
+
+.buybar__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-4);
+  max-width: var(--well);
+  margin-inline: auto;
+  padding-inline: var(--s-6);
+}
+
+.buybar__img {
+  width: 80px;
+  height: 45px;
+  object-fit: cover;
+  border-radius: var(--r-sm);
+}
+
+.buybar__name {
+  flex: 1;
+  min-width: 0;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.buybar__price {
+  font-family: var(--font-price);
+  flex: none;
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The bar never covers the end of the footer. */
+body:has(.buybar) {
+  padding-bottom: 76px;
 }
 
 @media (max-width: 1024px) {
   .pd {
-    grid-template-columns: 1fr;
-    gap: var(--s-10);
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
   }
 
-  .buypanel {
+  .pd > .buypanel {
+    grid-column: auto;
+    grid-row: auto;
+    align-self: auto;
     position: static;
   }
 
-  .buybar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 60;
-    display: flex;
-    align-items: center;
-    gap: var(--s-4);
-    padding: var(--s-3) var(--s-4);
-    padding-bottom: calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
-    background: rgba(7, 11, 24, 0.92);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-top: 1px solid var(--border);
-    transform: translateY(115%);
-    transition: transform var(--t-ui) var(--ez);
+  .pd__section {
+    padding-top: var(--s-6);
+  }
+}
+
+@media (max-width: 720px) {
+  .buybar__img,
+  .buybar__name {
+    display: none;
   }
 
-  .buybar.is-in {
-    transform: translateY(0);
+  .pd__features {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .buybar__price {
-    font-family: var(--font-price);
-    flex: none;
-    font-size: 20px;
-    font-weight: 900;
-    letter-spacing: -1px;
-    color: var(--text);
-    font-variant-numeric: tabular-nums;
+  /* Just the play icon: the label would cover the artwork. */
+  .ffcar__watch {
+    width: 44px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .ffcar__watch span {
+    display: none;
+  }
+
+  .buybar__inner {
+    padding-inline: var(--s-4);
   }
 
   .buybar .btn {
     flex: 1;
+  }
+
+  .buypanel {
+    padding: var(--s-5);
   }
 }
 

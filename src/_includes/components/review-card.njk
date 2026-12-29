@@ -23,7 +23,7 @@
       {%- endif -%}
     </span>
     {%- if reviewProduct %}
-    <span class="review__source">on {{ reviewProduct.name }}</span>
+    <span class="review__source">on {{ reviewProduct.name }}{% if versionLabel %} ({{ versionLabel }}){% endif %}</span>
     {%- endif %}
   </figcaption>
 </figure>

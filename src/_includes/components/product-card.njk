@@ -5,7 +5,7 @@
 <a class="pcard" href="/{{ product.slug }}/">
   <div class="pcard__media">
     <picture>
-      <source srcset="{{ ("/assets/img/" + image.src + ".webp") | asset }}" type="image/webp">
+      <source srcset="{{ ("/assets/img/" + image.src + "-md.webp") | asset }}" type="image/webp">
       <img src="{{ ("/assets/img/" + image.src + ".jpg") | asset }}"
            width="{{ image.width }}" height="{{ image.height }}"
            alt="{{ image.alt }}"
@@ -26,20 +26,23 @@
     <h3 class="pcard__name" title="{{ product.name }}">{{ product.name }}</h3>
     <p class="pcard__desc" title="{{ product.tagline }}">{{ product.tagline }}</p>
 
-    <p class="pcard__price">
-      <span class="whypay">Why pay <s>${{ product.priceWas | money }}</s>?</span>
-      <b>${{ product.priceNow | money }}<span class="cur">USD</span></b>
-    </p>
-
     {#- One shared wording for the licence cap, sourced from products.json. -#}
     {% include "components/licence-note.njk" %}
 
-    <span class="btn btn--primary pcard__action">
-      View product
-      <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M2 8h11M9 4l4 4-4 4"/>
-      </svg>
-    </span>
+    <div class="pcard__foot">
+      <p class="pcard__price">
+        {%- if product.priceWas %}
+        <span class="whypay">Why pay <s>${{ product.priceWas | money }}</s>?</span>
+        {%- endif %}
+        <b>${{ product.priceNow | money }}<span class="cur">USD</span></b>
+      </p>
+      <span class="btn btn--primary pcard__action">
+        View product
+        <svg class="btn__arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 8h11M9 4l4 4-4 4"/>
+        </svg>
+      </span>
+    </div>
   </div>
 </a>

@@ -1,88 +1,92 @@
-{#- Product media carousel. The dots are a real tablist with roving tabindex
-    and aria-selected; exactly one dot is in the tab order; the arrows sit
-    OUTSIDE the aria-hidden slide region.
+{#- Product media gallery: one large stage with every slide shown as a
+    thumbnail under it, none hidden behind dots or a "more" control.
 
-    When the product has a video it is slide 1: a plain youtube-nocookie
-    <iframe>, standard player, the visitor presses YouTube's own play. The
-    carousel timer does not run while that slide is active. Inactive slides
-    are `inert`, so the iframe can never be reached by tab while its slide is
-    hidden.
+    The cover image is always first. A product video is the SECOND thumbnail,
+    marked with a play icon, and is also offered as a "Watch the video" button
+    on the cover. Nothing is requested from YouTube until the visitor asks for
+    the video: the slide is a poster linking to YouTube, which gallery.js swaps
+    for the player on click. With no script it is still a working link.
 
-    A product with a single slide gets .ffcar-single, which removes the arrows
-    and dots rather than leaving dead controls. Expects `product`. -#}
-{%- set slideCount = (product.images | length) + (1 if product.video else 0) -%}
-{%- set single = slideCount < 2 -%}
-<div class="ffcar{% if single %} ffcar-single{% endif %}" data-gallery>
-  <div class="ffcar__stage">
-    {%- if product.video %}
+    The thumbnails are a tablist with roving tabindex. Each image links to its
+    full-size file, which gallery.js opens in a lightbox. A product with one
+    slide gets no arrows and no thumbnails. Expects `product`. -#}
+{%- set slides = [] -%}
+{%- for image in product.images -%}
+  {%- set _ = slides.push({ id: loop.index, image: image }) -%}
+  {%- if loop.first and product.video -%}
+    {%- set _ = slides.push({ id: "video", video: true, image: { src: product.videoPoster or image.src } }) -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- set single = (slides | length) < 2 -%}
+<div class="ffcar" data-gallery>
+  <div class="ffcar__stage" data-stage>
+    {%- for slide in slides %}
     <div class="ffcar__slide"
-         id="slide-{{ product.slug }}-video"
-         data-slide data-video
-         data-active="true"
-         aria-hidden="false"
-         role="tabpanel"
-         aria-labelledby="dot-{{ product.slug }}-video">
-      <iframe src="https://www.youtube-nocookie.com/embed/{{ product.video }}?rel=0"
-              width="1920" height="1080"
-              title="{{ product.name }} video"
-              loading="lazy"
-              referrerpolicy="strict-origin-when-cross-origin"
-              allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowfullscreen></iframe>
-    </div>
-    {%- endif %}
-
-    {%- for image in product.images %}
-    {%- set first = loop.first and not product.video %}
-    <div class="ffcar__slide"
-         id="slide-{{ product.slug }}-{{ loop.index }}"
-         data-slide
-         data-active="{{ 'true' if first else 'false' }}"
-         aria-hidden="{{ 'false' if first else 'true' }}"
-         {% if not first %}inert{% endif %}
-         role="tabpanel"
-         aria-labelledby="dot-{{ product.slug }}-{{ loop.index }}">
-      <picture>
-        <source srcset="{{ ("/assets/img/" + image.src + ".webp") | asset }}" type="image/webp">
-        <img src="{{ ("/assets/img/" + image.src + ".jpg") | asset }}"
-             width="{{ image.width }}" height="{{ image.height }}"
-             alt="{{ image.alt }}"
-             {% if first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
-             decoding="async"
-             onerror="var t=document.createElement('p');t.className='img-fallback';t.textContent=this.dataset.name;this.closest('picture').replaceWith(t)"
-             data-name="{{ product.name }}">
-      </picture>
+         id="slide-{{ product.slug }}-{{ slide.id }}"
+         data-slide{% if slide.video %} data-video{% endif %}
+         data-active="{{ 'true' if loop.first else 'false' }}"
+         aria-hidden="{{ 'false' if loop.first else 'true' }}"
+         {% if not loop.first %}inert{% endif %}
+         {% if not single %}role="tabpanel" aria-labelledby="thumb-{{ product.slug }}-{{ slide.id }}"{% endif %}>
+      {%- if slide.video %}
+      <a class="ffcar__play" href="https://www.youtube.com/watch?v={{ product.video }}" rel="noopener" target="_blank"
+         data-video-id="{{ product.video }}" data-video-title="{{ product.name }} video">
+        <img src="{{ ("/assets/img/" + slide.image.src + "-md.webp") | asset }}" width="1120" height="630" alt="" loading="lazy" decoding="async">
+        <span class="ffcar__playicon"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+        <span class="visually-hidden">Play the {{ product.name }} video</span>
+      </a>
+      {%- else %}
+      <a class="ffcar__zoom" href="{{ ("/assets/img/" + slide.image.src + ".jpg") | asset }}" data-zoom>
+        <picture>
+          <source type="image/webp"
+                  srcset="{{ ("/assets/img/" + slide.image.src + "-md.webp") | asset }} 1120w, {{ ("/assets/img/" + slide.image.src + ".webp") | asset }} {{ slide.image.width }}w"
+                  sizes="(min-width: 1025px) 700px, 100vw">
+          <img src="{{ ("/assets/img/" + slide.image.src + ".jpg") | asset }}"
+               width="{{ slide.image.width }}" height="{{ slide.image.height }}"
+               alt="{{ slide.image.alt }}"
+               {% if loop.first %}fetchpriority="high"{% else %}loading="lazy"{% endif %}
+               decoding="async"
+               onerror="var t=document.createElement('p');t.className='img-fallback';t.textContent=this.dataset.name;this.closest('picture').replaceWith(t)"
+               data-name="{{ product.name }}">
+        </picture>
+      </a>
+      {%- endif %}
     </div>
     {%- endfor %}
+
+    {%- if product.video %}
+    <button class="ffcar__watch" type="button" data-watch aria-label="Watch the video" hidden>
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <span>Watch the video</span>
+    </button>
+    {%- endif %}
+
+    {%- if not single %}
+    <button class="ffcar__arrow ffcar__arrow--prev" type="button" data-prev>
+      <span class="visually-hidden">Previous slide</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="ffcar__arrow ffcar__arrow--next" type="button" data-next>
+      <span class="visually-hidden">Next slide</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+           stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    {%- endif %}
   </div>
 
   {%- if not single %}
-  <button class="ffcar__arrow ffcar__arrow--prev" type="button" data-prev>
-    <span class="visually-hidden">Previous slide</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
-         stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
-  </button>
-  <button class="ffcar__arrow ffcar__arrow--next" type="button" data-next>
-    <span class="visually-hidden">Next slide</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
-         stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
-  </button>
-
-  <div class="ffcar__dots" role="tablist" aria-label="{{ product.name }} media">
-    {%- if product.video %}
-    <button class="ffcar__dot" id="dot-{{ product.slug }}-video" type="button" role="tab"
-            data-dot aria-selected="true" aria-controls="slide-{{ product.slug }}-video" tabindex="0">
-      <span class="visually-hidden">Video, slide 1 of {{ slideCount }}</span>
-    </button>
-    {%- endif %}
-    {%- for image in product.images %}
-    {%- set first = loop.first and not product.video %}
-    {%- set n = loop.index + (1 if product.video else 0) %}
-    <button class="ffcar__dot" id="dot-{{ product.slug }}-{{ loop.index }}" type="button" role="tab"
-            data-dot aria-selected="{{ 'true' if first else 'false' }}"
-            aria-controls="slide-{{ product.slug }}-{{ loop.index }}"
-            tabindex="{{ '0' if first else '-1' }}">
-      <span class="visually-hidden">Screenshot, slide {{ n }} of {{ slideCount }}</span>
+  <div class="ffcar__thumbs" role="tablist" aria-label="{{ product.name }} media">
+    {%- for slide in slides %}
+    <button class="ffcar__thumb" id="thumb-{{ product.slug }}-{{ slide.id }}" type="button" role="tab"
+            data-thumb aria-selected="{{ 'true' if loop.first else 'false' }}"
+            aria-controls="slide-{{ product.slug }}-{{ slide.id }}"
+            tabindex="{{ '0' if loop.first else '-1' }}">
+      <img src="{{ ("/assets/img/" + slide.image.src + "-thumb.webp") | asset }}" width="320" height="180" alt="" decoding="async">
+      {%- if slide.video %}
+      <span class="ffcar__thumbplay"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      {%- endif %}
+      <span class="visually-hidden">{{ "Video" if slide.video else "Screenshot" }}, slide {{ loop.index }} of {{ slides | length }}</span>
     </button>
     {%- endfor %}
   </div>

@@ -11,83 +11,58 @@ eleventyComputed:
   description: "{{ product.seoDescription }}"
 ---
 
-{#- No breadcrumb row on the page; the BreadcrumbList JSON-LD in base.njk stays. -#}
-<section class="section" style="padding-bottom: var(--s-16)">
+{#- First screen: gallery left, buy box right, so the price and the buy button
+    are visible without scrolling. Everything that explains the product comes
+    after, full width. No breadcrumb row on the page; the BreadcrumbList
+    JSON-LD in base.njk stays. -#}
+<section class="section pd__section">
   <div class="well">
-    <div class="pd__hero">
-      <div class="page-head">
-        <h1 class="pd__title">{{ product.name }}</h1>
-        <p class="pd__lead">{{ product.tagline }}</p>
-        {%- if product.demoUrl %}
-        <div class="pd__demo">
-          {% set demoBlock = false %}
-          {% include "components/demo-button.njk" %}
-        </div>
-        {%- endif %}
-      </div>
-      {% include "components/gallery.njk" %}
-    </div>
-
     <div class="pd">
-      {#- Bundle strip: only when this slug is in site.bundle.appliesTo. -#}
-      {% include "components/bundle-offer.njk" %}
-
-      <div class="pd__main">
-        <div class="section-head" style="margin-bottom: 0">
-          <h2 class="h2" id="ship-title">Everything you need to ship.</h2>
-        </div>
-        <div class="fgroups">
+      {% include "components/gallery.njk" %}
+      {% include "components/buy-panel.njk" %}
+      {#- Sits under the gallery beside the buy box; on a phone it follows it. -#}
+      <div class="pd__ship">
+        <h2 class="pd__shiptitle" id="ship-title">Everything you need to ship.</h2>
+        <div class="pd__features">
           {%- for feature in product.features %}
-          <div class="fgroup reveal">
-            <div class="fgroup__head">
-              <h3 class="fgroup__title">{{ feature.title }}</h3>
-            </div>
+          <div class="fgroup">
+            <h3 class="fgroup__title">{{ feature.title }}</h3>
             <p class="fgroup__body">{{ feature.body }}</p>
           </div>
           {%- endfor %}
         </div>
-
-        <ul class="ticks" style="justify-content: center">
-          {%- for tick in ["Instant download", "24/7 support", "Ready to publish"] %}
-          <li>
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"
-                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M3 8.5l3.5 3.5L13 5"/>
-            </svg>
-            {{ tick }}
-          </li>
-          {%- endfor %}
-        </ul>
-
-        {%- if product.includes | length %}
-        <div class="section-head" style="margin-top: var(--s-16); margin-bottom: 0">
-          <h2 class="h2" id="includes-title">What's in the {{ product.name }}</h2>
-        </div>
-        <div class="fgroups">
-          {%- for group in product.includes %}
-          <div class="fgroup reveal">
-            <div class="fgroup__head">
-              <span class="fgroup__emoji" aria-hidden="true">{{ group.emoji }}</span>
-              <h3 class="fgroup__title">{{ group.category }}</h3>
-            </div>
-            <ul class="fgroup__items">
-              {%- for item in group.items %}
-              <li>{{ item }}</li>
-              {%- endfor %}
-            </ul>
-          </div>
-          {%- endfor %}
-        </div>
-        {%- endif %}
       </div>
-
-      <aside class="pd__side" data-buybar-anchor>
-        {% include "components/buy-panel.njk" %}
-      </aside>
     </div>
 
-    {#- Custom-work strip: after the feature and includes groups and the buy
-        panel, before the reviews. Full well width, outside the two-column grid. -#}
+    {#- Bundle strip: only when this slug is in site.bundle.appliesTo. -#}
+    {% include "components/bundle-offer.njk" %}
+
+    {%- if product.includes | length %}
+    <div class="pd__block">
+      <div class="section-head">
+        <h2 class="h2" id="includes-title">What's in the {{ product.name }}</h2>
+      </div>
+      <div class="fgroups evengrid">
+        {%- for group in product.includes %}
+        <div class="fgroup reveal">
+          <div class="fgroup__head">
+            <span class="fgroup__emoji" aria-hidden="true">{{ group.emoji }}</span>
+            <h3 class="fgroup__title">{{ group.category }}</h3>
+          </div>
+          <ul class="fgroup__items">
+            {%- for item in group.items %}
+            {%- set part = item | labelled %}
+            <li>{% if part.label %}<b>{{ part.label }}</b>{% endif %}{{ part.text }}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endif %}
+
+    {#- Custom-work strip: after the feature and includes groups, before the
+        reviews. -#}
     {% include "components/custom-band.njk" %}
   </div>
 </section>
@@ -103,8 +78,32 @@ eleventyComputed:
       <p class="sub">Reproduced exactly as written.</p>
     </div>
 
-    <div class="reviews-grid reviews-grid--3">
+    <div class="reviews-grid evengrid">
       {%- for review in productReviews %}
+      {% set large = false %}
+      {% set reveal = true %}
+      {% include "components/review-card.njk" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{#- Until a new version has reviews of its own, it may show the previous
+    version's, headed and labelled as such on every card. -#}
+{%- set olderReviews = reviews | previousReviewsFor(product.previousReviews) %}
+{%- if olderReviews | length and not (productReviews | length) %}
+{%- set versionLabel = product.previousReviews.label %}
+{%- set olderProduct = products | findBySlug(product.previousReviews.slug) %}
+<section class="section section--flush-top" aria-labelledby="previous-reviews">
+  <div class="well">
+    <div class="section-head">
+      <h2 class="h2" id="previous-reviews">What buyers said about {{ versionLabel }}</h2>
+      <p class="sub">These reviews are for the original {{ olderProduct.name }} ({{ versionLabel }}), not this version. Reproduced exactly as written.</p>
+    </div>
+
+    <div class="reviews-grid evengrid">
+      {%- for review in olderReviews %}
       {% set large = false %}
       {% set reveal = true %}
       {% include "components/review-card.njk" %}
@@ -122,7 +121,7 @@ eleventyComputed:
     {% set items = product.faq %}
     {% include "components/faq.njk" %}
 
-    <div class="shipcta">
+    <div class="shipcta" data-buybar-anchor>
       <h2 class="h2">Ready to take your game to the next level?</h2>
       <p>{{ product.shipCta }}</p>
       {% set block = false %}
@@ -131,5 +130,18 @@ eleventyComputed:
     </div>
   </div>
 </section>
+
+{#- The rest of the catalogue, for a visitor this one does not fit. -#}
+{%- set gridProducts = products | exceptSlug(product.slug) | byOrder %}
+{%- if gridProducts | length %}
+<section class="section section--flush-top" aria-labelledby="more-title">
+  <div class="well">
+    <div class="section-head">
+      <h2 class="h2" id="more-title">More from the collection</h2>
+    </div>
+    {% include "components/product-grid.njk" %}
+  </div>
+</section>
+{%- endif %}
 
 {% include "components/buy-bar.njk" %}

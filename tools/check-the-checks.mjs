@@ -13,6 +13,24 @@ const PRODUCT_COUNT = JSON.parse(fs.readFileSync("src/_data/products.json", "utf
 
 const CASES = [
   {
+    name: "a stylesheet that no longer blocks first paint is caught",
+    file: "src/_includes/layouts/base.njk",
+    apply: (s) => s.replace('<link rel="stylesheet" href=', '<link rel="preload" as="style" onload="this.rel=\'stylesheet\'" href='),
+    expect: /not one plain blocking stylesheet/,
+  },
+  {
+    name: "a gallery that opens on the video is caught",
+    file: "src/_includes/components/gallery.njk",
+    apply: (s) => s.replace('slides.push({ id: "video"', 'slides.unshift({ id: "video"'),
+    expect: /gallery does not open on the cover image/,
+  },
+  {
+    name: "an earlier version's review without its label is caught",
+    file: "src/_includes/components/review-card.njk",
+    apply: (s) => s.replace("{% if versionLabel %} ({{ versionLabel }}){% endif %}", ""),
+    expect: /earlier-version reviews are labelled V1/,
+  },
+  {
     name: "duplicate review body is caught",
     file: "src/index.njk",
     apply: (s) => {
